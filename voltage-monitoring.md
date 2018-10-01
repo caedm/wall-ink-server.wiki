@@ -6,7 +6,7 @@ This is an example voltage monitoring console.  Each row of images represents on
 <img src="https://i.imgur.com/WGQMx0o.png" width="700">
 
 # Voltages are relative!
-Note that the ESP8266 does not do a great job of reporting back an exact voltage.  When placing brand new batteries in several dozen wall-ink devices, you will notice that every device reports back a different maximum voltage.  The most important thing we are looking for here, is a rapid decline in voltage to show that a battery is dying.  The voltage should be held constant for a very long time, and then should degrade rapidly over the course of a few weeks.
+Note that the [ESP8266 does not do a great job of reporting back an exact voltage](https://github.com/caedm/wall-ink/wiki/circuit#voltage-monitoring).  When placing brand new batteries in several dozen wall-ink devices, you will notice that every device reports back a different maximum voltage.  The most important thing we are looking for here, is a rapid decline in voltage to show that a battery is dying.  The voltage should be held constant for a very long time, and then should degrade rapidly over the course of a few weeks.
 
 <img src="https://i.imgur.com/dNGUbnK.png" width="700">
 
