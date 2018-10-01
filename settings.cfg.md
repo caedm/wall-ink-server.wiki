@@ -8,7 +8,7 @@ Password used to access device database
 
 ## Settings for the example_plugin
 #### example_pluginCalendarDisplayUrl
-This is the url displayed on the wall-ink displays so users know what website to go to to schedule resources.  See reference photo below with url highlighted in red.
+Url displayed on the wall-ink displays so users know what website to go to to schedule resources.  See reference photo below with url highlighted in red.
 <img src="https://imgur.com/onP2RXc.jpg" width="300">
 #### example_pluginQrCodeBaseUrlBeginning
 #### example_pluginQrCodeBaseUrlEnd
