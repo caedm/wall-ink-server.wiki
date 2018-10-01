@@ -29,7 +29,7 @@ Username used for read-only access to the booked database
 #### bookedDatabasePassword
 Password for the above user.
 #### bookedDisplayUrl
-Similar to example_pluginCalendarDisplayUrl above, 
+Similar to example_pluginCalendarDisplayUrl above, but specifically for booked assets.  The idea here is that one wall-ink-server you can run booked clients, google clients, and other plugin clients and they could all have a different url for users to go to to reserve resources.  There is no provision made for more than one url for multiple google calendar URLs, or multiple booked resource URLs.  For that you would have to run more than one wall-ink-server.
 #### bookedQrCodeBaseUrlBeginning
 #### bookedQrCodeBaseUrlEnd
 
@@ -37,4 +37,5 @@ Similar to example_pluginCalendarDisplayUrl above,
 #### webDirectory
 Directory that the wall-ink-server web presence will run out of.  When the project is compiled, the web site will be built in this directory.
 #### rrdDirectory
+Directory for rrdtool files for monitoring battery voltage.
 
