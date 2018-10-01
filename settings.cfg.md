@@ -35,6 +35,6 @@ Similar to example_pluginCalendarDisplayUrl above,
 
 ## Settings for the wall-ink-server website
 #### webDirectory
-Directory that the wall-ink-server will run out of.  When the project is compiled, it will be built in this directory.
+Directory that the wall-ink-server web presence will run out of.  When the project is compiled, the web site will be built in this directory.
 #### rrdDirectory
 
