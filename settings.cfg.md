@@ -23,13 +23,18 @@ See reference photo below with url highlighted in red.
 
 ## Settings for the booked plugin
 #### bookedDatabaseServer
+Name or address of server that houses the booked database.  The wall-ink-server plugin for booked does not use the booked API, but reads directly from the database.
 #### bookedDatabaseUsername
+Username used for read-only access to the booked database
 #### bookedDatabasePassword
+Password for the above user.
 #### bookedDisplayUrl
+Similar to example_pluginCalendarDisplayUrl above, 
 #### bookedQrCodeBaseUrlBeginning
 #### bookedQrCodeBaseUrlEnd
 
 ## Settings for the wall-ink-server website
 #### webDirectory
+Directory that the wall-ink-server will run out of.  When the project is compiled, it will be built in this directory.
 #### rrdDirectory
 
