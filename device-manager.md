@@ -1,5 +1,5 @@
 ## Device manager page
-The device manager website is relatively simple.  It has only a few pages.  This page displays a list of all of the devices that have been added to this server's device database.  The lists can be sorted alphabetically by clicking on the column name.  Each device can be edited by clicking on its row.  Devices can be added and removed.  You can also access the optional battery history site from this page.
+The device manager website is relatively simple.  It has only a few pages.  This page displays a list of all of the devices that have been added to this server's device database.  The lists can be sorted alphabetically by clicking on the column name.  Each device can be edited by clicking on its row.  Devices can be added and removed.  You can also access the optional [Battery History](https://github.com/caedm/wall-ink-server/wiki/voltage-monitoring) site from this page.
 
 <img src="https://i.imgur.com/QGNbDXT.png" height="500">
 
