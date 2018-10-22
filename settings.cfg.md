@@ -1,10 +1,12 @@
 ## Settings for the device database
 #### deviceDatabaseServer  
-Hostname of where the device database is stored
+Hostname of machine where the device database is stored
 #### deviceDatabaseUsername
 Username used to access device database
 #### deviceDatabasePassword
 Password used to access device database
+#### deviceDatabaseName
+Name of the SQL database that contains the wall-ink-server device database
 
 ## Settings for the example_plugin
 #### example_pluginCalendarDisplayUrl
@@ -17,26 +19,32 @@ See reference photo below with url highlighted in red. The idea here is that one
 #### example_pluginQrCodeBaseUrlEnd
 
 ## Settings for the google calendar plugin
+#### googleIntegrationActive
+Setting this to "true" activates the google plugin.  "False" disables the plugin.
 #### googleCalendarDisplayUrl
 Similar to example_pluginCalendarDisplayUrl above, but specifically for layouts used with google calendar.
 #### googleCalendarQrCodeBaseUrlBeginning
 #### googleCalendarQrCodeBaseUrlEnd
 
 ## Settings for the booked plugin
+#### bookedIntegrationActive="false"
+Setting this to "true" activates the booked plugin.  "False" disables the plugin.
 #### bookedDatabaseServer
 Name or address of server that houses the booked database.  The wall-ink-server plugin for booked does not use the booked API, but reads directly from the database.
 #### bookedDatabaseUsername
 Username used for read-only access to the booked database
 #### bookedDatabasePassword
 Password for the above user.
+#### bookedDatabaseName
+Name of the booked database that contains the booked resource schedules
 #### bookedDisplayUrl
 Similar to example_pluginCalendarDisplayUrl above, but specifically for layouts used with booked.
 #### bookedQrCodeBaseUrlBeginning
 #### bookedQrCodeBaseUrlEnd
 
 ## Settings for the wall-ink-server website
-#### webDirectory
-Directory that the wall-ink-server web presence will run out of.  When the project is compiled, the web site will be built in this directory.
+#### runTimeWebDirectory
+#### buildTimeWebDirectory
 #### rrdDirectory
 Directory for rrdtool files for monitoring battery voltage.
 
