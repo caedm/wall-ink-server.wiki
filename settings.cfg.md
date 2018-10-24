@@ -16,7 +16,9 @@ See reference photo below with url highlighted in red. The idea here is that one
 <img src="https://imgur.com/onP2RXc.jpg" width="300">
 
 #### example_pluginQrCodeBaseUrlBeginning
+Beginning of the URL linked to by the QR code (everything before the resource ID)
 #### example_pluginQrCodeBaseUrlEnd
+End of the URL linked to by the QR code (everything before the resource ID)
 
 ## Settings for the google calendar plugin
 #### googleIntegrationActive
@@ -24,7 +26,9 @@ Setting this to "true" activates the google plugin.  "False" disables the plugin
 #### googleCalendarDisplayUrl
 Similar to example_pluginCalendarDisplayUrl above, but specifically for layouts used with google calendar.
 #### googleCalendarQrCodeBaseUrlBeginning
+Beginning of the URL linked to by the QR code (everything before the resource ID)
 #### googleCalendarQrCodeBaseUrlEnd
+End of the URL linked to by the QR code (everything before the resource ID)
 
 ## Settings for the booked plugin
 #### bookedIntegrationActive="false"
@@ -40,11 +44,16 @@ Name of the booked database that contains the booked resource schedules
 #### bookedDisplayUrl
 Similar to example_pluginCalendarDisplayUrl above, but specifically for layouts used with booked.
 #### bookedQrCodeBaseUrlBeginning
+Beginning of the URL linked to by the QR code (everything before the resource ID)
 #### bookedQrCodeBaseUrlEnd
+End of the URL linked to by the QR code (everything before the resource ID)
 
 ## Settings for the wall-ink-server website
 #### runTimeWebDirectory
+The absolute file path of the web root, as seen by the web server at execution time
 #### buildTimeWebDirectory
+The absolute file path of the web root, as seen when make is run
 #### rrdDirectory
 Directory for rrdtool files for monitoring battery voltage.
-
+#### debugModeActive
+Set to true for errors to be displayed, set to false for errors to not be displayed
