@@ -1,4 +1,4 @@
-## What is a plugin
+## What is a plugin?
 
 Wall-ink devices can display any image that a wall-ink-server sends them.  Plugins are a way to organize delivering different kinds of images to wall-ink devices.  
 
