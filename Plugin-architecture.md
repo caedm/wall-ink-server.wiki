@@ -8,6 +8,8 @@ Currently there are plugins for displaying a day's schedule for a room, and for 
 * A weekly or monthly calendar of events
 * A building directory showing locations of events or personnel
 
+A plugin could be anything, as long as it makes sense to display the resulting image on an e-ink screen that is only updated periodically.
+
 <img src="https://i.imgur.com/W1smB71.png">
 
 Wall-ink-server plugins need code to perform two main purposes
