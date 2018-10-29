@@ -13,7 +13,7 @@ A plugin could be anything, as long as it makes sense to display the resulting i
 <img src="https://i.imgur.com/W1smB71.png">
 
 ## What is a scheduler plugin?
-The first plugins created for the wall-ink server were specifically designed for scheduling rooms.  Code was written to take a day's a schedule, in a simple text format, and create an up-to-date listing of what was happening in that room.  Additional "scheduler" plugins can be created fairly easily by leveraging the existing code that takes text input for the day's schedule and creates a new image for the wall-ink devices on the fly.
+The first plugins created for the wall-ink server were specifically designed for scheduling rooms.  Code was written to take a day's a schedule, in a simple text format, and create an up-to-date listing of what was happening in that room.  Additional "scheduler" [plugins can be created fairly easily](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin) by leveraging the existing code that takes text input for the day's schedule and creates a new image for the wall-ink devices on the fly.
 
 All that is required is to create a function that produces a daily schedule in text like this:
 
@@ -45,7 +45,7 @@ Scheduler plugins could easily be written to include other scheduling engines su
 etc...
 
 ## What is required to create a plugin?
-Wall-ink-server plugins need code to perform two main purposes
+Wall-ink-server plugins need [code](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin) to perform two main purposes
 1. Interface with the device manager website
 1. Create images to be displayed on a wall-ink device
 
