@@ -61,13 +61,13 @@ Hybrid Rocket Project
 2018-10-23 16:00:00
 2018-10-23 18:00:00
 ```
-The first line is the name of the room or resource being scheduled. This line is followed by information about any number of events, meetings, or other reservations. Each reservation is formatted in the following way:
+The first line is the name of the room or resource being scheduled. This line is followed by information about any number of events, meetings, or other reservations for an entire day. Each reservation is formatted in the following way:
 
 * Line 1: The name of the reservation
 * Line 2: The beginning time/date of the reservation, in the format shown above
 * Line 3: The ending time/date of the reservation, in the format shown above
 
-
+There are several different layouts for a day's schedule, but in general they typically have common elements such as the name of the current event, and one or two future events, and a picture representing what times are scheduled throughout the day.
 
 #### getImage($config, $device)
 This function takes in some information about a wall-ink device, and returns the file directory of the image that will be sent to the screen. The image needs to be made in a very specific format. If you're implementing a scheduling plugin, you'll probably be able to copy/paste an existing plugin's getImage function. If you run into difficulties, please contact one of the project's developers.
