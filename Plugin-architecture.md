@@ -52,8 +52,4 @@ Wall-ink-server plugins need code to perform two main purposes
 
 A wall-ink device simply displays whatever image it receives from the wall-ink-server.  It does however need to be sized correctly, and be in the format that the wall-ink device firmware can understand.  
 
-
-
-
-
-A plugin will need to be written in PHP to interface with the device manager, and will need to generate an image to send to a wall-ink device.  If a plugin is used for scheduling, it can re-use the existing code that turns a text schedule into a compatible image to be displayed on a wall-ink device.  Otherwise, a plugin will need to create a compatible image to display on the device screen.
+A plugin will need to be written in PHP to interface with the device manager, and will need code to generate an image to send to a wall-ink device.  
