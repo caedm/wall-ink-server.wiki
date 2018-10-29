@@ -7,7 +7,11 @@ Currently there are plugins for displaying a day's schedule for a room, and for 
 * Retail sales price labels
 * A weekly or monthly calendar of events
 * A building directory showing locations of events or personnel
-*
+
+Alternatively, a plugin could simply be adding functionality for an additional scheduling platform such as:
+* Microsoft Outlook
+* iCal
+etc...
 
 A plugin could be anything, as long as it makes sense to display the resulting image on an e-ink screen that is only updated periodically.
 
