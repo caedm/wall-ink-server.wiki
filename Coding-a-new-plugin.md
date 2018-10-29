@@ -13,7 +13,7 @@ interface iPlugin {
 ```
 You then need to add an instance of your plugin to the ```plugins``` array defined in the web/plugin_dependencies/iPlugin.php file. When you've implemented all this, place your plugin in the web/plugins/ directory. Any settings relevant to your plugin (such as whether it is active) can be added to the web/config/[settings.cfg](https://github.com/caedm/wall-ink-server/wiki/settings.cfg) file. 
 
-Here are some details about the different functions you'll need to implement:
+## Plugin functions
 
 #### getIndex()
 This function needs to return a non-negative integer that is not the same as the integer returned by any of the other plugins. A single or double-digit number is fine, just check first that you won't be colliding with other plugins. 
