@@ -44,13 +44,22 @@ The assumption of the engine that creates the images as seen above, is that the 
 
 This getSchedule() function must return a string formatted like the one below:
 ```
-CTB 450 Group Space 2
-Yacht Club Meeting
-2018-06-25 09:00:00
-2018-06-25 13:30:00
-Test reservation
-2018-06-25 15:00:00
-2018-06-25 15:30:00
+EB Team Room #224
+Team 23 Meeting
+2018-10-23 08:00:00
+2018-10-23 10:00:00
+Math Study Group
+2018-10-23 11:00:00
+2018-10-23 12:00:00
+Physics Study Group
+2018-10-23 12:00:00
+2018-10-23 14:00:00
+Farm Robot Group
+2018-10-23 14:30:00
+2018-10-23 16:00:00
+Hybrid Rocket Project
+2018-10-23 16:00:00
+2018-10-23 18:00:00
 ```
 The first line is the name of the room or resource being scheduled. This line is followed by information about any number of events, meetings, or other reservations. Each reservation is formatted in the following way:
 
