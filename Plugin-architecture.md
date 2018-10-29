@@ -3,10 +3,11 @@
 Wall-ink devices can display any image that a wall-ink-server sends them.  Plugins are a way to organize delivering different kinds of images to wall-ink devices.  
 
 Currently there are plugins for displaying a day's schedule for a room, and for displaying static images.  But other examples of plugins could be:
-* A weather station that gathers information from online sources
-* Sales prices for retail that update from a database
+* A weather station
+* Retail sales price labels
 * A weekly or monthly calendar of events
 * A building directory showing locations of events or personnel
+*
 
 A plugin could be anything, as long as it makes sense to display the resulting image on an e-ink screen that is only updated periodically.
 
