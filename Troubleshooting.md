@@ -1,3 +1,5 @@
+### If you are experiencing problems with the device manager website, it is highly recommended to turn on "debugging mode" in settings.cfg.  See article on settings.cfg for more details.
+
 ### Cannot load wall-ink-server website, the page is just blank.
 
 This can be caused by a number of problems.  The device database might not be accessible, or perhaps a plugin is not working correctly.  To find out what the problem is, either check your web server's error logs, or turn on debug mode in settings.cfg, or both.
