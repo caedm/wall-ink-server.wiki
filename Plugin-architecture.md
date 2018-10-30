@@ -5,6 +5,7 @@ Wall-ink devices can display any image that a wall-ink-server sends them.  Plugi
 Currently there are plugins for displaying a day's schedule for a room, and for displaying static images.  But other examples of plugins could be:
 * A weather station
 * Retail sales price labels
+* Bus or other transportation schedules
 * A weekly or monthly calendar of events
 * A building directory showing locations of events or personnel
 
