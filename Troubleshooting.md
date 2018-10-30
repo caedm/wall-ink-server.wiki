@@ -1,4 +1,6 @@
-### If you are experiencing problems with the device manager website, it is highly recommended to turn on "debugging mode" in settings.cfg.  See article on settings.cfg for more details.
+### Device manager debug mode
+
+If you are experiencing problems with the device manager website, it is highly recommended to turn on "debugging mode" in settings.cfg.  See article on [settings.cfg](https://github.com/caedm/wall-ink-server/wiki/settings.cfg) for more details.
 
 ### Cannot load wall-ink-server website, the page is just blank.
 
