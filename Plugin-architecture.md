@@ -13,6 +13,23 @@ A plugin could be anything, as long as it makes sense to display the resulting i
 
 <img src="https://i.imgur.com/W1smB71.png">
 
+## Existing plugins
+There are several plugins already included with the wall-ink-server.
+### Example Scheduler plugin
+The Example Scheduler plugin has several purposes
+1. Allows testing of a scheduler plugin after server installation without any further configuration, API keys, etc
+1. Allows for troubleshooting when other scheduler plugins break due to API key issues, database connections, etc
+1. Serves as an example template for programming a new scheduler plugin
+
+### Booked plugin
+The Booked plugin is a scheduler plugin for the [open source scheduler Booked](https://www.bookedscheduler.com).  It allows a Booked resource to be displayed on a wall-ink device.  The Booked plugin does not use the Booked API, but instead uses a direct "read-only" database account to the booked DB.
+
+### Google Calendar plugin
+The Google Calendar plugin allows a google calendar to schedule a resource and have that schedule displayed on a wall-ink device.  
+
+### Static Images plugin
+The static images are located in www/plugin_dependencies/static_images.  Each folder in this static_images folder appears in the device manager as a separate resource.  Devices in the device manager cycle simultaneously through these images at the interval specified in the device manager.  So for instance, if you created a folder in static_images named "cars" and put a picture of a Mustang and a Camaro in that folder, and selected that the pictures be rotated every 30 minutes, all screens pointed to that resource would first show "camaro.jpg".  Thirty minutes later at half-past the hour, all screens would simultaneously switch to showing "mustang.jpg".  Images can be most standard formats, and some resizing of images is also handled by the server.  Images will be converted to pbm files, and resized as needed. 
+
 ## What is a scheduler plugin?
 The first plugins created for the wall-ink server were specifically designed for scheduling rooms.  Code was written to take a day's a schedule, in a simple text format, and create an up-to-date listing of what was happening in that room.  Additional "scheduler" [plugins can be created fairly easily](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin) by leveraging the existing code that takes text input for the day's schedule and creates a new image for the wall-ink devices on the fly.
 
