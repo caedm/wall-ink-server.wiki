@@ -16,16 +16,24 @@ A plugin could be anything, as long as it makes sense to display the resulting i
 ## Existing plugins
 There are several plugins already included with the wall-ink-server.
 ### Example Scheduler plugin
-The Example Scheduler plugin has several purposes
-1. Allows testing of a scheduler plugin after server installation without any further configuration, API keys, etc
-1. Allows for troubleshooting when other scheduler plugins break due to API key issues, database connections, etc
-1. Serves as an example template for programming a new scheduler plugin
+<img src="https://i.imgur.com/I56oxpm.png" width="283">
+
+The Example Scheduler plugin has several purposes:
+* Allows testing of a scheduler plugin after server installation without any further configuration, API keys, etc
+* Allows for troubleshooting when other scheduler plugins break due to API key issues, database connections, etc
+* Serves as an example template for programming a new scheduler plugin
+
+The example scheduler plugin uses the same image generation code as the Booked plugin and the Google plugin.
 
 ### Booked plugin
+<img src= "https://i.imgur.com/NNI1ogo.png"  width="283">
+
 The Booked plugin is a scheduler plugin for the [open source scheduler Booked](https://www.bookedscheduler.com).  It allows a Booked resource to be displayed on a wall-ink device.  The Booked plugin does not use the Booked API, but instead uses a direct "read-only" database account to the booked DB.
 
 ### Google Calendar plugin
-The Google Calendar plugin allows a google calendar to schedule a resource and have that schedule displayed on a wall-ink device.  
+<img src= "https://i.imgur.com/eQnoXmg.png"  width="283">
+
+The Google Calendar plugin allows a google calendar to schedule a resource and have that schedule displayed on a wall-ink device.  It uses the same engine as the example plugin and the Booked plugin to create images for the wall-ink devices.
 
 ### Static Images plugin
 The static images are located in www/plugin_dependencies/static_images.  Each folder in this static_images folder appears in the device manager as a separate resource.  Devices in using this plugin cycle through these images at the interval specified in the device manager.  So for instance, if you created a folder in static_images named "cars" and put a picture of a Mustang and a Camaro in that folder, and selected that the pictures be changed every 30 minutes, all screens pointed to that resource would first show "camaro.jpg".  Thirty minutes later at half-past the hour, all screens would simultaneously switch to showing "mustang.jpg".  Images can be most standard formats, and some resizing of images is also handled by the server.  Images will automatically be converted to pbm files and resized as needed to be displayed on the wall-ink devices. 
