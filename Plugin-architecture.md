@@ -36,6 +36,9 @@ The Booked plugin is a scheduler plugin for the [open source scheduler Booked](h
 The Google Calendar plugin allows a google calendar to schedule a resource and have that schedule displayed on a wall-ink device.  It uses the same engine as the example plugin and the Booked plugin to create images for the wall-ink devices.
 
 ### Static Images plugin
+
+The static plugin can be used to display any image desired.  The plugin rotates through a collection of images.  These images could be created by a script, could be scraped from the web, or could be advertisements, announcements, directions, etc.
+
 The static images are located in www/plugin_dependencies/static_images.  Each folder in this static_images folder appears in the device manager as a separate resource.  Devices in using this plugin cycle through these images at the interval specified in the device manager.  So for instance, if you created a folder in static_images named "cars" and put a picture of a Mustang and a Camaro in that folder, and selected that the pictures be changed every 30 minutes, all screens pointed to that resource would first show "camaro.jpg".  Thirty minutes later at half-past the hour, all screens would simultaneously switch to showing "mustang.jpg".  Images can be most standard formats, and some resizing of images is also handled by the server.  Images will automatically be converted to pbm files and resized as needed to be displayed on the wall-ink devices. 
 
 ## What is a scheduler plugin?
