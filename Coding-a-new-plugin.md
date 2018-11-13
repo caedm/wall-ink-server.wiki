@@ -48,7 +48,9 @@ schedulingGetDeviceType($device, $pluginIndex)
 
 
 #### getSchedule($config, $resourceId)
-This function will gather data from your scheduling software and format it in a specific manner that will be used to generate images that a wall-ink device can display.  The schedule returned from your getSchedule() function will be passed into the scheduleGetImage() function to automatically create images as seen below.
+The getSchedule function is left to the plugin developer, but several examples can be browsed in the existing plugins. See the exampleSchedulerPlugin, the Booked plugin and the Google plugin for example code.
+
+The private getSchedule plugin function will gather data from your scheduling software and format it in a specific manner that will be used to generate images that a wall-ink device can display.  The schedule returned from your getSchedule() function will be passed into the scheduleGetImage() function to automatically create images as seen below.
 
 <img src= "https://i.imgur.com/NNI1ogo.png"  width="300">
 
