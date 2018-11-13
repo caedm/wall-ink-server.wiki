@@ -12,7 +12,7 @@ interface iPlugin {
 ```
 You then need to add an instance of your plugin to the ```plugins``` array defined in the web/plugin_dependencies/iPlugin.php file. When you've implemented all this, place your plugin in the web/plugins/ directory. Any settings relevant to your plugin (such as whether it is active) can be added to the web/config/[settings.cfg](https://github.com/caedm/wall-ink-server/wiki/settings.cfg) file. 
 
-## Plugin functions
+## Required Plugin functions
 
 #### getIndex()
 This function needs to return a non-negative integer that is not the same as the integer returned by any of the other plugins. A single or double-digit number is fine, just check first that you won't be colliding with other plugins. 
@@ -73,3 +73,14 @@ This function takes in some information about a wall-ink device, and returns the
 
 #### getDeviceType($device)
 This function takes in some information about a wall-ink device, and returns some HTML that will be displayed on the edit_device page to help an admin choose what type of device it is (the name of this function is a little confusing). If you're implementing a scheduling plugin, you'll probably be able to copy/paste an existing plugin's getDeviceType function. If you run into difficulties, please contact one of the project's developers.
+
+## Scheduler plugin functions
+If a new plugin is to use the existing scheduler plugin code, the following additional functions are available
+```
+schedulingGetDeviceType($device, $pluginIndex)
+schedulingGetImage($config, $device, $schedule, $displayUrl, $qrCodeBaseUrlBeginning, $qrCodeBaseUrlEnd)
+```
+It is also suggested that a new scheduler plugin contain API calls or other code to gather schedule information from the desired calendar and put it in the fromat that schedulingGetImage() requires.
+```
+private function getSchedule($config, $resourceId);
+```
