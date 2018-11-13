@@ -44,8 +44,11 @@ This function takes in some information about a wall-ink device, and returns som
 ## Scheduler plugin functions
 If a new plugin is to use the existing scheduler plugin code, two existing functions are available to speed up the process.
 
-schedulingGetDeviceType($device, $pluginIndex)
+#### schedulingGetDeviceType($device, $pluginIndex)
+This function is used in the device manager website to allow a user to select which layout a particular device will use.  It translates a device type number into an English description of the layout to be displayed on the website.
 
+#### schedulingGetImage($config, $device, $schedule, $displayUrl, $qrCodeBaseUrlBeginning, $qrCodeBaseUrlEnd)
+This function takes input about a particular wall-ink device and the schedule it is to display and uses compile C++ code to draw a compatible wall-ink device image.  For the most part, the use of this function can be a "copy" "paste" of other like plugins, as long as a valid getSchedule function has been created for your scheduling software.  See the exampleSchedulerPlugin, the Booked plugin and the Google plugin for example code.
 
 #### getSchedule($config, $resourceId)
 The getSchedule function is left to the plugin developer, but several examples can be browsed in the existing plugins. See the exampleSchedulerPlugin, the Booked plugin and the Google plugin for example code.
@@ -82,4 +85,3 @@ The first line is the name of the room or resource being scheduled. This line is
 * Line 3: The ending time/date of the reservation, in the format shown above
 
 There are several different layouts for a day's schedule, but in general they typically have common elements such as the name of the current event, and one or two future events, and a picture representing what times are scheduled throughout the day.
-```
