@@ -34,6 +34,24 @@ This function returns an array with resource IDs (a unique ID corresponding to a
 
 This array of resources is used to fill the drop down menu in the device manager when selecting which resource will be associated with a particular wall-ink device.
 
+
+
+#### getImage($config, $device)
+This function takes in some information about a wall-ink device, and returns the file directory of the image that will be sent to the screen. The image needs to be made in a very specific format. If you're implementing a scheduling plugin, you'll probably be able to copy/paste an existing plugin's getImage function. If you run into difficulties, please contact one of the project's developers.
+
+#### getDeviceType($device)
+This function takes in some information about a wall-ink device, and returns some HTML that will be displayed on the edit_device page to help an admin choose what type of device it is (the name of this function is a little confusing). If you're implementing a scheduling plugin, you'll probably be able to copy/paste an existing plugin's getDeviceType function. If you run into difficulties, please contact one of the project's developers.
+
+## Scheduler plugin functions
+If a new plugin is to use the existing scheduler plugin code, the following additional functions are available
+```
+schedulingGetDeviceType($device, $pluginIndex)
+schedulingGetImage($config, $device, $schedule, $displayUrl, $qrCodeBaseUrlBeginning, $qrCodeBaseUrlEnd)
+```
+It is also suggested that a new scheduler plugin contain API calls or other code to gather schedule information from the desired calendar and put it in the fromat that schedulingGetImage() requires.
+```
+private function getSchedule($config, $resourceId);
+
 #### getSchedule($config, $resourceId)
 This function will gather data from your scheduling software and format it in a specific manner that will be used to generate images that a wall-ink device can display.  The schedule returned from your getSchedule() function will be passed into the scheduleGetImage() function to automatically create images as seen below.
 
@@ -67,20 +85,4 @@ The first line is the name of the room or resource being scheduled. This line is
 * Line 3: The ending time/date of the reservation, in the format shown above
 
 There are several different layouts for a day's schedule, but in general they typically have common elements such as the name of the current event, and one or two future events, and a picture representing what times are scheduled throughout the day.
-
-#### getImage($config, $device)
-This function takes in some information about a wall-ink device, and returns the file directory of the image that will be sent to the screen. The image needs to be made in a very specific format. If you're implementing a scheduling plugin, you'll probably be able to copy/paste an existing plugin's getImage function. If you run into difficulties, please contact one of the project's developers.
-
-#### getDeviceType($device)
-This function takes in some information about a wall-ink device, and returns some HTML that will be displayed on the edit_device page to help an admin choose what type of device it is (the name of this function is a little confusing). If you're implementing a scheduling plugin, you'll probably be able to copy/paste an existing plugin's getDeviceType function. If you run into difficulties, please contact one of the project's developers.
-
-## Scheduler plugin functions
-If a new plugin is to use the existing scheduler plugin code, the following additional functions are available
-```
-schedulingGetDeviceType($device, $pluginIndex)
-schedulingGetImage($config, $device, $schedule, $displayUrl, $qrCodeBaseUrlBeginning, $qrCodeBaseUrlEnd)
-```
-It is also suggested that a new scheduler plugin contain API calls or other code to gather schedule information from the desired calendar and put it in the fromat that schedulingGetImage() requires.
-```
-private function getSchedule($config, $resourceId);
 ```
