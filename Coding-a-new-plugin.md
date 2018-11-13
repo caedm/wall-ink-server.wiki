@@ -51,6 +51,7 @@ schedulingGetImage($config, $device, $schedule, $displayUrl, $qrCodeBaseUrlBegin
 It is also suggested that a new scheduler plugin contain API calls or other code to gather schedule information from the desired calendar and put it in the fromat that schedulingGetImage() requires.
 ```
 private function getSchedule($config, $resourceId);
+```
 
 #### getSchedule($config, $resourceId)
 This function will gather data from your scheduling software and format it in a specific manner that will be used to generate images that a wall-ink device can display.  The schedule returned from your getSchedule() function will be passed into the scheduleGetImage() function to automatically create images as seen below.
