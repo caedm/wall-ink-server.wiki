@@ -73,6 +73,8 @@ Scheduler plugins could easily be written to include other scheduling engines su
 * iCal
 etc...
 
+Some layouts in the scheduler plugins have code to generate QR codes.  This allows a wall-ink device to forward a phone browser directly to the URL to schedule the particular room of the device they are at.
+
 ## What is required to create a plugin?
 Wall-ink-server plugins need [code](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin) to perform two main purposes
 1. Interface with the device manager website
