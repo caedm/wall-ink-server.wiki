@@ -1,3 +1,13 @@
+## Settings for the wall-ink-server website
+#### buildTimeWebDirectory
+The absolute file path of the web root, as seen when make is run
+#### runTimeWebDirectory
+The absolute file path of the web root, as seen by the web server at execution time
+#### rrdDirectory
+Directory for rrdtool files for monitoring battery voltage.
+#### debugModeActive
+Set to true for errors to be displayed, set to false for errors to not be displayed
+
 ## Settings for the device database
 #### deviceDatabaseServer  
 Hostname of machine where the device database is stored
@@ -48,12 +58,6 @@ Beginning of the URL linked to by the QR code (everything before the resource ID
 #### bookedQrCodeBaseUrlEnd
 End of the URL linked to by the QR code (everything before the resource ID)
 
-## Settings for the wall-ink-server website
-#### runTimeWebDirectory
-The absolute file path of the web root, as seen by the web server at execution time
-#### buildTimeWebDirectory
-The absolute file path of the web root, as seen when make is run
-#### rrdDirectory
-Directory for rrdtool files for monitoring battery voltage.
-#### debugModeActive
-Set to true for errors to be displayed, set to false for errors to not be displayed
+## Settings for the Static plugin
+#### staticImagesPluginActive
+Setting this to "true" activates the static plugin.  "False" disables the plugin.
