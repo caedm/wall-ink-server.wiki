@@ -42,15 +42,10 @@ This function takes in some information about a wall-ink device, and returns the
 This function takes in some information about a wall-ink device, and returns some HTML that will be displayed on the edit_device page to help an admin choose what type of device it is (the name of this function is a little confusing). If you're implementing a scheduling plugin, you'll probably be able to copy/paste an existing plugin's getDeviceType function. If you run into difficulties, please contact one of the project's developers.
 
 ## Scheduler plugin functions
-If a new plugin is to use the existing scheduler plugin code, the following additional functions are available
-```
+If a new plugin is to use the existing scheduler plugin code, two existing functions are available to speed up the process.
+
 schedulingGetDeviceType($device, $pluginIndex)
-schedulingGetImage($config, $device, $schedule, $displayUrl, $qrCodeBaseUrlBeginning, $qrCodeBaseUrlEnd)
-```
-It is also suggested that a new scheduler plugin contain API calls or other code to gather schedule information from the desired calendar and put it in the fromat that schedulingGetImage() requires.
-```
-private function getSchedule($config, $resourceId);
-```
+
 
 #### getSchedule($config, $resourceId)
 This function will gather data from your scheduling software and format it in a specific manner that will be used to generate images that a wall-ink device can display.  The schedule returned from your getSchedule() function will be passed into the scheduleGetImage() function to automatically create images as seen below.
