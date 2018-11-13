@@ -13,6 +13,7 @@ interface iPlugin {
 You then need to add an instance of your plugin to the ```plugins``` array defined in the web/plugin_dependencies/iPlugin.php file. When you've implemented all this, place your plugin in the web/plugins/ directory. Any settings relevant to your plugin (such as whether it is active) can be added to the web/config/[settings.cfg](https://github.com/caedm/wall-ink-server/wiki/settings.cfg) file. 
 
 ## Required Plugin functions
+There are a few functions that are required for a plugin.  These functions will be used to fill menus in the device manager website and to provide a conduit for information to flow from your data content source to the wall-ink devices.  For instance, if you were implementing a weather station plugin, the device manager might allow you to choose a size screen, the orientation of the screen, and what city's weather to display. Your plugin would also have to include code to gather weather information from some source, and then draw a compatible image of the correct format to be delivered to a wall-ink device.
 
 #### getIndex()
 This function needs to return a non-negative integer that is not the same as the integer returned by any of the other plugins. A single or double-digit number is fine, just check first that you won't be colliding with other plugins. 
@@ -33,8 +34,6 @@ This is an aid for debugging purposes to turn plugins on and off.  There may be 
 This function returns an array with resource IDs (a unique ID corresponding to a scheduleable resource) as the keys and resource names as the values.  
 
 This array of resources is used to fill the drop down menu in the device manager when selecting which resource will be associated with a particular wall-ink device.
-
-
 
 #### getImage($config, $device)
 This function takes in some information about a wall-ink device, and returns the file directory of the image that will be sent to the screen. The image needs to be made in a very specific format. If you're implementing a scheduling plugin, you'll probably be able to copy/paste an existing plugin's getImage function. If you run into difficulties, please contact one of the project's developers.
