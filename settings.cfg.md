@@ -7,6 +7,8 @@ The absolute file path of the web root, as seen by the web server at execution t
 Directory for rrdtool files for monitoring battery voltage.
 #### debugModeActive
 Set to true for errors to be displayed, set to false for errors to not be displayed
+#### imageKey
+This is the key used to generate the Message Authentication Code for the images. Max length is 19 characters.
 
 ## Settings for the device database
 #### deviceDatabaseServer  
@@ -19,15 +21,17 @@ Password used to access device database
 Name of the SQL database that contains the wall-ink-server device database
 
 ## Settings for the example_plugin
-#### example_pluginCalendarDisplayUrl
+#### exampleSchedulerActive
+Setting this to "true" activates the example plugin.  "False" disables the plugin.
+#### exampleSchedulerDisplayUrl
 Url displayed on the wall-ink displays so users know what website to go to to schedule resources.  
 See reference photo below with url highlighted in red. The idea here is that one wall-ink-server you can run booked clients, google clients, and other plugin clients and they could all have a different url for users to go to to reserve resources.  There is no provision made for more than one url for multiple google calendar URLs, or multiple booked resource URLs.  For that you would have to run more than one wall-ink-server.
 
 <img src="https://imgur.com/onP2RXc.jpg" width="300">
 
-#### example_pluginQrCodeBaseUrlBeginning
+#### exampleSchedulerQrCodeBaseUrlBeginning
 Beginning of the URL linked to by the QR code (everything before the resource ID)
-#### example_pluginQrCodeBaseUrlEnd
+#### exampleSchedulerQrCodeBaseUrlEnd
 End of the URL linked to by the QR code (everything before the resource ID)
 
 ## Settings for the google calendar plugin
