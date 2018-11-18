@@ -21,11 +21,11 @@ The Wall-ink-server takes a pbm file and strips off the pbm header using the pro
 ## Wink header definition
 The wink file format is as follows:
 
-    A sha1 hash of the sha1 hash of the next 8 bytes (2 & 3) followed by the sha1 hash of the imagekey (20 bytes)
-    The current Unix time (4 bytes)
-    The Unix time when the device should next wake and contact the server (4 bytes)
-    A sha1 hash of the sha1 hash of the raw image buffer followed by the sha1 hash of the imagekey (20 bytes)
-    The image itself, represented as one bit per pixel
+   1. A sha1 hash of the sha1 hash of the next 8 bytes (2 & 3) followed by the sha1 hash of the imagekey (20 bytes)
+   1. The current Unix time (4 bytes)
+   1. The Unix time when the device should next wake and contact the server (4 bytes)
+   1. A sha1 hash of the sha1 hash of the raw image buffer followed by the sha1 hash of the imagekey (20 bytes)
+   1. The image itself, represented as one bit per pixel
 
 The images used to be compressed, but we removed that algorithm because we decided it wasn't worth the complexity to take a file from 30 kb to 7 kb.
 
