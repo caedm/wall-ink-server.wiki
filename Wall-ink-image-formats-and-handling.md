@@ -10,7 +10,7 @@ A raw image file, as far as the Wall-ink project is concerned, is similar to a p
 A wink image file is a raw image file with a special header tacked on the front that is used specifically by a wall-ink device for displaying the raw image on it's e-ink screen.  The Wink header contains information such as how long the image is to be displayed before the wall-ink device checks back in with the server.
 
 #### Png image files
-Png images of Wall-ink displays are created for convenience to be displayed in the wall-ink-server device manager.
+Png images of Wall-ink displays are created for convenience to be displayed in the wall-ink-server device manager.  This is just a web-friendly copy of what is sent to each device.
 
 ## Server processing of images
 
