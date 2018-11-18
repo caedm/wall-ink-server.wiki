@@ -19,3 +19,14 @@ Various plugins will create content for wall-ink devices in various ways.  They 
 The Wall-ink-server takes a pbm file and strips off the pbm header using the project's Linux command tool ```pbmToRaw```.  The server then takes this raw stream of "1"s and "0"s and places a new wall-ink-server specific header on the file containing sleep time and other such information to be delivered to the wall-ink device using ```rawToWink```.  RawToWink is a Linux command line tool included with the wall-ink-server project.
 
 ## Wink header definition
+The wink file format is as follows:
+
+    A sha1 hash of the sha1 hash of the next 8 bytes (2 & 3) followed by the sha1 hash of the imagekey (20 bytes)
+    The current Unix time (4 bytes)
+    The Unix time when the device should next wake and contact the server (4 bytes)
+    A sha1 hash of the sha1 hash of the raw image buffer followed by the sha1 hash of the imagekey (20 bytes)
+    The image itself, represented as one bit per pixel
+
+The images used to be compressed, but we removed that algorithm because we decided it wasn't worth the complexity to take a file from 30 kb to 7 kb.
+
+All values are little endian.
