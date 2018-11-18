@@ -1,4 +1,4 @@
-## File types used in this project
+## Image file types used in this project
 
 #### PBM image file
 A pbm image file is a standard portable bitmap file.  Pbm files can be created in Gimp, Photoshop, or in many other standard image editors.  A pbm has a few lines of text at the beginning of the file describing the size of the image.  The rest of the file is raw "1"s and "0"s representing whether each pixel of the image is black or white.
