@@ -1,0 +1,14 @@
+##Definitions
+
+#### PBM image file
+A pbm image file is a standard portable bitmap file.  Pbm files can be created in Gimp, Photoshop, or in many other standard image editors.  A pbm has a few lines of text at the beginning of the file describing the size of the image.  The rest of the file is raw "1"s and "0"s representing whether each pixel of the image is black or white.
+
+#### Raw image file
+A raw image file, as far as the Wall-ink project is concerned, is similar to a pbm, but with the header stripped off.  It simply is just the "1"s and "0"s of each pixel of the image and whether or not they are black or white.  "Raw" files are useful for the wall-ink devices since the device e-ink screens need only to know if each pixel on the screen is on or off.
+
+#### Wink image file
+A wink image file is a raw image file with a special header tacked on the front that is used specifically by a wall-ink device for displaying the raw image on it's e-ink screen.  The Wink header contains information such as how long the image is to be displayed before the wall-ink device checks back in with the server.
+
+
+#### Server processing of images
+The Wall-ink-server takes a pbm file and strips off the pbm header using the project's Linux command tool ```pbmToRaw```.  The server then takes this raw stream of "1"s and "0"s and places a new wall-ink-server specific header on the file containing sleep time and other such information to be delivered to the wall-ink device using ```rawToWink```.  RawToWink is also a Linux command line tool included with the wall-ink-server project.
