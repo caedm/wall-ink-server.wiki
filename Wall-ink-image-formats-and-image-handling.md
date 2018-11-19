@@ -33,16 +33,21 @@ The Wall-ink-server takes a pbm file and strips off the pbm header using the pro
 ### Wink file header
 The Wink header is broken down into four chunks.  These four chunks are concatenated together into a 48 byte header. All values in the header are little endian.  This header is concatenated to the raw image file to make a complete "wink" formatted file.
 #### Header chunk 1
+The purpose of chunk 1 is to ensure that there is no data corruption in the data transfer of the times contained in chunks 2 and 3.  If a single bit were to be flipped in chunk 3, the wall-ink device would be instructed to sleep for years instead of seconds or minutes.  Chunk 1 is 20 bytes and is created by using the following formula:
+
+```sha1( sha1(chunk2 . chunk3) . sha1(image_key) )```
+
+In the above statement, the function sha1() calculates the sha1 hash and a period "." is concatenation.
 
 #### Header chunk 2:  Current Unix time
 Chunk 2 is just the current Unix time from the web server.  This chunk is 4 bytes in size.  This data is used by the wall-ink devices to make adjustments to it's internal time calculations. See the discussion on [clock skew] for more information.
 #### Header chunk 3:  Wake-up time
 Chunk 3 is the time the wall-ink device is to wake up.  It is in Unix time format and is 4 bytes in size. The wall-ink device calculates how many microseconds it should deep sleep based on the current Unix time in Chunk 2, the wake-up time in Chunk 3, and the measured [clock skew].
 #### Header chunk 4:  Raw image hash
-Chunk 4 is used to verify that the raw image received is valid, and from a server that shares the same image key.  Chunk 4 is 20 bytes in size and is calculated by taking the sha1 hash of the sha1 hash of the raw image concatenated with the sha1 hash of the image key.  
+Chunk 4 is used to verify that the raw image received is valid, and from a server that shares the same image key.  Chunk 4 is 20 bytes in size and is calculated by using the following procedure:
 
-More concisely:  ```sha1( sha1(raw_image) . sha1(image_key) )```
+```sha1( sha1(raw_image) . sha1(image_key) )```
 
-
+Where again, sha1() is a procedure that performs a sha1 hash, and "." is concatenation.
 
 
