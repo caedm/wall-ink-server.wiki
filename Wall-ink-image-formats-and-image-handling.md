@@ -44,7 +44,7 @@ Chunk 2 is just the current Unix time from the web server.  This chunk is 4 byte
 #### Header chunk 3:  Wake-up time
 Chunk 3 is the time the wall-ink device is to wake up.  It is in Unix time format and is 4 bytes in size. The wall-ink device calculates how many microseconds it should deep sleep based on the current Unix time in Chunk 2, the wake-up time in Chunk 3, and the measured [clock skew].
 #### Header chunk 4:  Raw image hash
-Chunk 4 is used to verify that the raw image received is valid, and from a server that shares the same image key.  Chunk 4 is 20 bytes in size and is calculated by using the following procedure:
+Chunk 4 is used to verify that the raw image received is from a server that shares the same image key.  Chunk 4 is 20 bytes in size and is calculated by using the following procedure:
 
 ```sha1( sha1(raw_image) . sha1(image_key) )```
 
