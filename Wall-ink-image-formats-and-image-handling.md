@@ -31,14 +31,14 @@ The Wall-ink-server takes a pbm file and strips off the pbm header using the pro
 **Image key:**      The passphrase used on both the server and the device to verify communications between server and client.  See [article on image security](https://github.com/caedm/wall-ink-server/wiki/image_security) for more details.
 
 ### Wink file header
-The Wink header is broken down into four chunks.  These four chunks are concatenated together into a 48 byte header.  This header is concatenated to the raw image file to make a complete "wink" formatted file.
-#### Chunk 1
+The Wink header is broken down into four chunks.  These four chunks are concatenated together into a 48 byte header. All values in the header are little endian.  This header is concatenated to the raw image file to make a complete "wink" formatted file.
+#### Header chunk 1
 
-#### Chunk 2:  Current Unix time
+#### Header chunk 2:  Current Unix time
 Chunk 2 is just the current Unix time from the web server.  This chunk is 4 bytes in size.  This data is used by the wall-ink devices to make adjustments to it's internal time calculations. See the discussion on [clock skew] for more information.
-#### Chunk 3:  Wake-up time
+#### Header chunk 3:  Wake-up time
 Chunk 3 is the time the wall-ink device is to wake up.  It is in Unix time format and is 4 bytes in size. The wall-ink device calculates how many microseconds it should deep sleep based on the current Unix time in Chunk 2, the wake-up time in Chunk 3, and the measured [clock skew].
-#### Chunk 4:  Raw image hash
+#### Header chunk 4:  Raw image hash
 Chunk 4 is used to verify that the raw image received is valid, and from a server that shares the same image key.  Chunk 4 is 20 bytes in size and is calculated by taking the sha1 hash of the sha1 hash of the raw image concatenated with the sha1 hash of the image key.  
 
 More concisely:  ```sha1( sha1(raw_image) . sha1(image_key) )```
@@ -46,4 +46,3 @@ More concisely:  ```sha1( sha1(raw_image) . sha1(image_key) )```
 
 
 
-All values are little endian.
