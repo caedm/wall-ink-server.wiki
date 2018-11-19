@@ -4,7 +4,7 @@
 A pbm image file is a standard portable bitmap file.  Pbm files can be created in Gimp, Photoshop, or in many other standard image editors.  A pbm has a few lines of text at the beginning of the file describing the size of the image.  The rest of the file is raw "1"s and "0"s representing whether each pixel of the image is black or white.
 
 #### Raw image file
-A raw image file, as far as the Wall-ink project is concerned, is similar to a pbm, but with the header stripped off.  It simply is just the "1"s and "0"s of each pixel of the image and whether or not they are black or white.  "Raw" files are useful for the wall-ink devices since the device e-ink screens need only to know if each pixel on the screen is on or off.
+A raw image file, as far as the Wall-ink project is concerned, is similar to a pbm, but with the header stripped off.  It simply is just the "1"s and "0"s of each pixel of the image and whether or not they are black or white.  "Raw" files are useful for the wall-ink devices since the device e-ink screens need only to know if each pixel on the screen is on or off.  The raw images used to be compressed, but the compression algorithm was removed because it was determined that it wasn't worth the complexity to take a file from 30 kb to 7 kb.
 
 #### Wink image file
 A wink image file is a raw image file with a special header tacked on the front that is used specifically by a wall-ink device for displaying the raw image on it's e-ink screen.  The Wink header contains information such as how long the image is to be displayed before the wall-ink device checks back in with the server.
@@ -18,8 +18,8 @@ Various plugins will create content for wall-ink devices in various ways.  They 
 
 The Wall-ink-server takes a pbm file and strips off the pbm header using the project's Linux shell script ```pbmToRaw.sh```.  At this point, the image is considered to be in "raw" format.  The server then takes this raw stream of "1"s and "0"s and places a new wall-ink-server specific header on the file containing sleep time and other such information to be delivered to the wall-ink device using ```rawToWink```.  RawToWink is a Linux command line tool included with the wall-ink-server project.  Wall-ink devices will only accept files in "wink" format.
 
-## Wink header definition
-The following terms are useful to understand how the Wink header is put together:
+## Wink file format
+### Terms used to understand Wink formatting:
 #### sha1 hash
 A sha1 hash is a cryptographic hash function.  See [wikipedia article on sha1](https://en.wikipedia.org/wiki/SHA-1) for more information.
 #### Unix time
@@ -31,14 +31,20 @@ See discussion above on image file types
 #### Image key
 The passphrase used on both the server and the device to verify communications between server and client.  See [article on image security](https://github.com/caedm/wall-ink-server/wiki/image_security) for more details.
 
-The wink file format is as follows:
+### Wink file header
+The Wink header is broken down into four chunks.  These four chunks are concatenated together into a 48 byte header.  This header is concatenated to the raw image file to make a complete "wink" formatted file.
+#### Chunk 1
 
-   1. A sha1 hash of the sha1 hash of the next 8 bytes (2 & 3) followed by the sha1 hash of the imagekey (20 bytes)
-   1. The current Unix time (4 bytes)
-   1. The Unix time when the device should next wake and contact the server (4 bytes)
-   1. A sha1 hash of the sha1 hash of the raw image buffer followed by the sha1 hash of the imagekey (20 bytes)
-   1. The image itself, represented as one bit per pixel
+#### Chunk 2:  Current Unix time
+Chunk 2 is just the current Unix time from the web server.  This chunk is 4 bytes in size.  This data is used by the wall-ink devices to make adjustments to it's internal time calculations. See the discussion on [clock skew] for more information.
+#### Chunk 3:  Wake-up time
+Chunk 3 is the time the wall-ink device is to wake up.  It is in Unix time format and is 4 bytes in size. The wall-ink device calculates how many microseconds it should deep sleep based on the current Unix time in Chunk 2, the wake-up time in Chunk 3, and the measured [clock skew].
+#### Chunk 4:  Raw image hash
+Chunk 4 is used to verify that the raw image received is valid, and from a server that shares the same image key.  Chunk 4 is 20 bytes in size and is calculated by taking the sha1 hash of the sha1 hash of the raw image concatenated with the sha1 hash of the image key.  
 
-The images used to be compressed, but we removed that algorithm because we decided it wasn't worth the complexity to take a file from 30 kb to 7 kb.
+More concisely:  ```sha1( sha1(raw_image) . sha1(image_key) )```
+
+
+
 
 All values are little endian.
