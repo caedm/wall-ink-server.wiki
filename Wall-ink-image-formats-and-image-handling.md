@@ -20,7 +20,7 @@ The Wall-ink-server takes a pbm file and strips off the pbm header using the pro
 
 ## Wink file format
 ### Terms used to understand Wink formatting:
-**sha1 hash**  A sha1 hash is a cryptographic hash function.  See [wikipedia article on sha1](https://en.wikipedia.org/wiki/SHA-1) for more information.
+**sha1 hash:**  A sha1 hash is a cryptographic hash function.  See [wikipedia article on sha1](https://en.wikipedia.org/wiki/SHA-1) for more information.
 
 **Unix time:**      The current 4-byte [Unix time](https://en.wikipedia.org/wiki/Unix_time) on the web server.
 
