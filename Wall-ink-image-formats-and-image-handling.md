@@ -20,16 +20,15 @@ The Wall-ink-server takes a pbm file and strips off the pbm header using the pro
 
 ## Wink file format
 ### Terms used to understand Wink formatting:
-#### sha1 hash
-A sha1 hash is a cryptographic hash function.  See [wikipedia article on sha1](https://en.wikipedia.org/wiki/SHA-1) for more information.
-#### Unix time
-The current 4-byte [Unix time](https://en.wikipedia.org/wiki/Unix_time) on the web server.
-#### Wake time
-The 4-byte Unix time when the wall-ink device should wake up from deep sleep.
-#### Raw file
-See discussion above on image file types
-#### Image key
-The passphrase used on both the server and the device to verify communications between server and client.  See [article on image security](https://github.com/caedm/wall-ink-server/wiki/image_security) for more details.
+**sha1 hash**  A sha1 hash is a cryptographic hash function.  See [wikipedia article on sha1](https://en.wikipedia.org/wiki/SHA-1) for more information.
+
+**Unix time:**      The current 4-byte [Unix time](https://en.wikipedia.org/wiki/Unix_time) on the web server.
+
+**Wake time:**      The 4-byte Unix time when the wall-ink device should wake up from deep sleep.
+
+**Raw file:**       See discussion above on image file types
+
+**Image key:**      The passphrase used on both the server and the device to verify communications between server and client.  See [article on image security](https://github.com/caedm/wall-ink-server/wiki/image_security) for more details.
 
 ### Wink file header
 The Wink header is broken down into four chunks.  These four chunks are concatenated together into a 48 byte header.  This header is concatenated to the raw image file to make a complete "wink" formatted file.
