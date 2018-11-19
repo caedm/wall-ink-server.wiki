@@ -31,9 +31,9 @@ The Wall-ink-server takes a pbm file and strips off the pbm header using the pro
 **Image key:**      The passphrase used on both the server and the device to verify communications between server and client.  See [article on image security](https://github.com/caedm/wall-ink-server/wiki/image_security) for more details.
 
 ### Wink file header
-The Wink header is broken down into four chunks.  These four chunks are concatenated together into a 48 byte header. All values in the header are little endian.  This header is concatenated to the raw image file to make a complete "wink" formatted file.
+The Wink header consists of four distinct chunks.  These four chunks are concatenated together into a 48-byte header. All values in the header are little endian.  This 48-byte header is concatenated to the raw image file to make a complete "wink" formatted file.  The size of the raw image file will depend on the resolution of the image.
 #### Header chunk 1
-The purpose of chunk 1 is to ensure that there is no data corruption in the data transfer of the times contained in chunks 2 and 3.  If a single bit were to be flipped in chunk 3, the wall-ink device would be instructed to sleep for years instead of seconds or minutes.  Chunk 1 is 20 bytes and is created by using the following formula:
+The purpose of chunk 1 is to ensure that there is no data corruption in the transfer of the time data contained in chunks 2 and 3.  If a single bit were to be flipped in chunk 3, the wall-ink device could be instructed to sleep for years instead of seconds or minutes.  Chunk 1 is 20 bytes and is created by using the following formula:
 
 ```sha1( sha1(chunk2 . chunk3) . sha1(image_key) )```
 
