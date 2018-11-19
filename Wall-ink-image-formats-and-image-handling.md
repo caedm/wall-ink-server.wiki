@@ -14,9 +14,9 @@ Png images of Wall-ink displays are created for convenience to be displayed in t
 
 ## Server processing of images
 
-Various plugins will create content for wall-ink devices in various ways.  They may use C++ code to write raw images, or might use command line tools to create pbm files.  Other plugins may convert standard jpg, png or bmp files using ImageMagick into pbm files to be processed and sent to the devices.  In the end, all images sent to a wall-ink device must be in the "wink" format as described above.
+Various plugins will create content for wall-ink devices in various ways.  They may use C++ code to write raw images, or they may use standard Linux command line tools to generate pbm files.  Other plugins may convert standard jpg, png or bmp files into pbm files using ImageMagick to be further processed and sent to wall-ink devices.  In the end, all images sent to a wall-ink device must be in the "wink" format as described above.
 
-The Wall-ink-server takes a pbm file and strips off the pbm header using the project's Linux command tool ```pbmToRaw```.  The server then takes this raw stream of "1"s and "0"s and places a new wall-ink-server specific header on the file containing sleep time and other such information to be delivered to the wall-ink device using ```rawToWink```.  RawToWink is a Linux command line tool included with the wall-ink-server project.
+The Wall-ink-server takes a pbm file and strips off the pbm header using the project's Linux shell script ```pbmToRaw.sh```.  At this point, the image is considered to be in "raw" format.  The server then takes this raw stream of "1"s and "0"s and places a new wall-ink-server specific header on the file containing sleep time and other such information to be delivered to the wall-ink device using ```rawToWink```.  RawToWink is a Linux command line tool included with the wall-ink-server project.  Wall-ink devices will only accept files in "wink" format.
 
 ## Wink header definition
 The wink file format is as follows:
