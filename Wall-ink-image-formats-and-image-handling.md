@@ -69,9 +69,9 @@ Contains a font that was found on stackoverflow; might be good to get rid of thi
 Contains a library for sha1 hashing.
 #### cplusplussource/rawToWink.cpp
 Source code to convert a raw, binary image file to a .wink file for the use of a display.
-#### qr_code_generator/
+#### cplusplussource/qr_code_generator/
 Contains a C++ library used by image.cpp to generate QR codes from strings
-#### Adafruit-GFX-Library/
+#### cplusplussource/Adafruit-GFX-Library/
 Contains a library used main for fonts in image.cpp
 #### get_image.php
 Takes in a MAC address, firmware version, error code, width, height and voltage. It updates the devices database. It then queries the devices database for additional information about the device. Finally, it serves up the image provided by the plugin associated with the device.
