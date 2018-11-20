@@ -46,7 +46,25 @@ The simple text plugin allows text generated from a php script to be dynamically
 
 <img src= "https://i.imgur.com/pi3kJKA.png"  width="283">
 
-Each resource in the simple text plugin is a php file in the ```plugin_dependencies/simple_text/``` folder.  The php files will automatically show up in the device manager if they are in that folder.  Each php script could really be anything including, API calls to the weather, news, or whatever was desired.  The script needs to return things like font size, and the caption to display using ImageMagick.  The only drawback of this "simple text" plugin, is that it really is limited to simple text.  All text on the screen is limited to being the same font size and font.  The wall-ink device images will look much better if a bitmap font is chosen that looks good at low resolutions.  It would not be that hard to also create an ImageMagick "Pango" plugin if varying text sizes was important to your project.
+Each resource in the simple text plugin is a php file in the ```plugin_dependencies/simple_text/``` folder.  The php files will automatically show up in the device manager if they are in that folder.  Each php script could really be anything including, API calls to the weather, news, or whatever was desired.  
+
+A minimal php script is offered here, as an example.  The plugin wants to know the font, the margin and the pointsize and the caption to display.
+
+```<?php
+
+function getResourceConfig($config,$device) {
+        $simpleTextConfig = new StdClass();
+        $simpleTextConfig->font="DejaVu-Sans";
+        $simpleTextConfig->margin="25";
+        $simpleTextConfig->pointsize="24";
+        $display_text =  "Wall Ink Simple Text Plugin\n";
+        $simpleTextConfig->caption=$display_text;
+        return $simpleTextConfig;
+}
+```
+The font will need to be a font that is available on your web server.  Also note that bitmap fonts will look better on low-resolution e-ink screens.  The margin is the number of pixels of whitespace that will surround the text.  The pointsize is the size of the font used.  The caption is the text to display.  It can contain "\n" newline characters to display multiple lines of text.
+
+The only drawback of this "simple text" plugin, is that it really is limited to simple text.  All text on the screen is limited to being the same font size and font.  It would not be that hard to also create an ImageMagick "Pango" plugin if varying text sizes was important to your project.
 
 ## What is a scheduler plugin?
 The first plugins created for the wall-ink server were specifically designed for scheduling rooms.  Code was written to take a day's a schedule, in a simple text format, and create an up-to-date listing of what was happening in that room.  Additional "scheduler" [plugins can be created fairly easily](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin) by leveraging the existing code that takes text input for the day's schedule and creates a new image for the wall-ink devices on the fly.
