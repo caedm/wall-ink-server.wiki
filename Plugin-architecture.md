@@ -48,7 +48,7 @@ The simple text plugin allows text generated from a php script to be dynamically
 
 Each resource in the simple text plugin is a php file in the ```plugin_dependencies/simple_text/``` folder.  The php files will automatically show up in the device manager if they are in that folder.  Each php script could really be anything including, API calls to the weather, news, or whatever was desired.  
 
-A minimal php script is offered here, as an example.  The plugin wants to know the font, the margin and the pointsize and the caption to display.
+A minimal php script is offered here, as an example.  The plugin wants to know the font, the margin and the pointsize and the caption to display. Look at the other examples in the ```plugin_dependencies/simple_text/``` folder for more complex implementations.  **Do note that the error.php resource of the simple text plugin is used to display server error messages by the wall-ink-server on wall-ink devices.**
 
 ```<?php
 
