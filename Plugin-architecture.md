@@ -43,7 +43,8 @@ Collections of static images are located in the www/plugin_dependencies/static_i
 
 ### Simple text plugin
 The simple text plugin allows text generated from a php script to be dynamically written to a wall-ink device.  This was created to allow server side errors to be displayed on wall-ink devices.  One such example is if a new wall-ink device checks in with a wall-ink-server and the MAC address is not in the device manager, the following image is given back to the device.
-**Do note that the error.php resource of the simple text plugin is used to display server error messages by the wall-ink-server on wall-ink devices. If the simple text plugin is not active, or the error.php resource is modified, server error reporting to wall-ink devices may be affected.**
+
+**Do note that the error.php resource of the simple text plugin is used to display server error messages from the wall-ink-server on wall-ink devices. If the simple text plugin is not active, or the error.php resource is modified, server error reporting to wall-ink devices may be affected.**
 
 <img src= "https://i.imgur.com/pi3kJKA.png"  width="283">
 
