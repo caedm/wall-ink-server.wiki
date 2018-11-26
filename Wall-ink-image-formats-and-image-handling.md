@@ -30,7 +30,7 @@ The "wink" or wall-ink file format is unique to this project.
 
 **Raw file:**       See discussion above on image file types
 
-**Image key:**      The passphrase used on both the server and the device to verify communications between server and client.  See [article on image security](https://github.com/caedm/wall-ink-server/wiki/image_security) for more details.
+**Image key:**      The passphrase used on both the server and the device to verify communications between server and client.  See [article on image security](https://github.com/caedm/wall-ink-server/wiki/Security-considerations#image-security) for more details.
 
 ### Wink file header
 The Wink header consists of four distinct chunks.  These four chunks are concatenated together into a 48-byte header. All values in the header are little endian.  This 48-byte header is concatenated to the raw image file to make a complete "wink" formatted file.  The size of the raw image file will depend on the resolution of the image.
