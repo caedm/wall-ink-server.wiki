@@ -5,3 +5,8 @@ The [wall ink devices](https://github.com/caedm/wall-ink) display whatever image
 The imageKey setting in [settings.cfg](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg) contains the key used to generate the MAC. That same key is stored on the wall-ink device and is used to verify the image before it is displayed on the e-ink screen.
 
 The main motivation for implementing this system was to stop unauthorized images from being displayed on devices in public places.
+
+## htaccess files
+Properly configured htaccess files are the only thing stopping others from accessing your device manager website, and your settings.cfg file.  If you want to keep these files and web pages to yourself, make sure that your htaccess files are configured properly for your environment.  It is highly recommended that you test the security of especially your settings files to make sure your database passwords are not world readable.  There also may be apikeys or other passwords involved in your plugins which would also need to be protected by htaccess files.
+
+## 
