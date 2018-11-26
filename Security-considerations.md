@@ -7,6 +7,6 @@ The imageKey setting in [settings.cfg](https://github.com/caedm/wall-ink-server/
 The main motivation for implementing this system was to stop unauthorized images from being displayed on devices in public places.
 
 ## htaccess files
-Properly configured htaccess files are the only thing stopping others from accessing your device manager website, and your settings.cfg file.  If you want to keep these files and web pages to yourself, make sure that your htaccess files are configured properly for your environment.  It is highly recommended that you test the security of especially your settings files to make sure your database passwords are not world readable.  There also may be apikeys or other passwords involved in your plugins which would also need to be protected by htaccess files.
+Properly configured htaccess files are the only thing stopping others from accessing your device manager website,  your settings.cfg file, and all other files on your wall-ink-server website.  If you want to keep these files and web pages to yourself, make sure that your htaccess files are configured properly for your environment.  It is highly recommended that you test the security of especially your settings files to make sure your database passwords are not world readable.  There also may be apikeys or other passwords involved in your plugins which would also need to be protected by htaccess files.  The defaults may work in some environments, but should be verified in your environment.
 
 ## 
