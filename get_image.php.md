@@ -2,7 +2,8 @@
 Check the "Base URL" in the [Admin mode](https://github.com/caedm/wall-ink/wiki/Admin-mode) on the wall-ink device to verify the device is accessing the correct server and URL.  Try accessing the "full URL" from a standard web browser and see if it is able to download the "wink" file.  
 
 To check the operation of the get_image.php script, pass a [full URL with parameters](https://github.com/caedm/wall-ink-server/wiki/get_image.php#full-server-url-with-parameters) to it.  If the server is working properly, it should return a <mac_address>.wink file in return, where <mac_address> is the MAC address specified in the full URL passed to get_image.php.  Download the wink file and check it's contents.  It should be binary data with no text found in it.  If there are uncaught php errors, get_image.php may prepend these text errors at the beginning of the wink file.  This text added at the beginning of the file will not allow the wall-ink device to display the image because the formatting is incorrect.
-In the example below, the first image was generated omitting two required parameters, width and height.  These errors show up in the downloaded Wink file if server debugging is turned on.
+
+In the example below, the first image was generated omitting two required parameters to get_image.php, width and height.  These php errors show up in the downloaded Wink file if server debugging is turned on.  The wink file below shows all binary data and will display properly on a wall-ink device.
 <img src="https://i.imgur.com/ofEtIsL.png" height="233">
 <img src="https://i.imgur.com/GGMvUqq.png" height="233">
 
