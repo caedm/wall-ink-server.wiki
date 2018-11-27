@@ -8,3 +8,14 @@ This can be caused by a number of problems.  The device database might not be ac
 
 ### Wall-ink website returns  "Uncaught Error: Call to a member function data_seek() on boolean"
 This most likely means that your database has no table it it.  Make sure you have created the appropriate device database table in the installation instructions.
+
+### Wall-ink device is not getting an image
+There are a number of reasons why a wall-ink device is not getting an image.  
+
+#### Plugin not creating the image
+The first place to start when troubleshooting plugin issues is to bring up the device settings page for a wall-ink device in the device manager.  This php page, ```edit_device.php``` will display a png formatted picture of the image as created by the selected plugin for that particular resource_id, layout, display orientation, etc.  If this png is displaying properly, then the plugin is working properly.  If the png file is not displaying, check the web server logs and try [turning on wall-ink-server debugging](https://github.com/caedm/wall-ink-server/wiki/Troubleshooting#wall-ink-server-debug-mode).
+
+#### Device is not checking in
+Look in the device manager and check the "Last Checked In" time.  If the device isn't checking in, look at the device to see why that device is not checking in.  It may be experiencing WiFi issues, or perhaps it's battery is dead.  Perhaps it is pointed to the wrong URL.  See if there is an error on the console of the wall-ink device that may be helpful.
+
+#### Device is checking in, but is not displaying an image
