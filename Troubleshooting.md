@@ -31,6 +31,8 @@ In the two images below, the resource on the left is displaying an image properl
 
 <img src="https://i.imgur.com/UAu9Z1H.png" height="233"> <img src="https://i.imgur.com/FVhLKr4.png" height="233">
 
+
+
 #### Device is not checking in
 Look in the device manager and check the "Last Checked In" time.  If the device isn't checking in, look at the device to see why that device is not checking in.  It may be experiencing WiFi issues, or perhaps it's battery is dead.  Perhaps it is pointed to the wrong URL.  See if there is an error on the console of the wall-ink device that may be helpful.  See the [troubleshooting article for Wall-ink devices](https://github.com/caedm/wall-ink/wiki/Troubleshooting) for more information.  It may also be useful to visit the [wall-ink-server logs](https://github.com/caedm/wall-ink-server/wiki/Troubleshooting#server-logs) to see a history of when it has checked in and if any errors were reported.
 
