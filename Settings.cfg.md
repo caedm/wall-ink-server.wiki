@@ -8,7 +8,7 @@ Directory for rrdtool files for monitoring battery voltage.
 #### debugModeActive
 Set to true for errors to be displayed, set to false for errors to not be displayed
 #### imageKey
-This is the key used to generate the Message Authentication Code for the images. Max length is 19 characters.
+This is the key used to [generate the Message Authentication Code for the images](https://github.com/caedm/wall-ink-server/wiki/Wall-ink-image-formats-and-image-handling#wink-file-header). Max length is 19 characters.
 
 ## Settings for the device database
 #### deviceDatabaseServer  
