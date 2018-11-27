@@ -9,6 +9,9 @@ If you are experiencing problems with the device manager website, or downloading
 ### Server Logs
 Two types of logs are useful when troubleshooting issues with a wall-ink-server, the web server logs and the wall-ink-server logs.  The web server logs on the web server that you are hosting hour wall-ink-server should keep a log of all page access and errors, what is logged and where it is kept will be dependent on what web server is hosting the wall-ink-server code.  The wall-ink-server logs are located in the ```log``` directory of the wall-ink-server.  The get_image.php script makes note every time a wall-ink device requests an image and it logs a timestamp, and all of the parameters passed into get_image.php into a log file.  Each wall-ink device has a separate log file named with it's MAC address.
 
+### Manually check get_image.php
+If images appear properly in the device manager for a device with the selected plugin, but they don't appear on the device, it is highly recommended to [manually download the wink file from a web browser](https://github.com/caedm/wall-ink-server/wiki/get_image.php#manually-check-the-operation-of-the-get_imagephp-script).
+
 ## Common issues
 
 ### Cannot load wall-ink-server website, the page is just blank.
