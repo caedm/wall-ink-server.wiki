@@ -23,7 +23,10 @@ There are a number of reasons why a wall-ink device is not getting an image.  Se
 
 #### Plugin not creating the image
 The first place to start when troubleshooting plugin issues is to bring up the device settings page for a wall-ink device in the device manager.  This php page, ```edit_device.php``` will display a png formatted picture of the image as created by the selected plugin for that particular resource_id, layout, display orientation, etc.  If this png is displaying properly, then the plugin is working properly.  If the png file is not displaying, check the web server logs and try [turning on wall-ink-server debugging](https://github.com/caedm/wall-ink-server/wiki/Troubleshooting#wall-ink-server-debug-mode).
-<img src="https://i.imgur.com/UAu9Z1H.png" height="283">
+
+In the two images below, the resource on the left is displaying an image properly.  This means that the plugin is working correctly for that resource_id.  The picture on the right shows a plugin that cannot display an image for a particular resource for some reason.
+
+<img src="https://i.imgur.com/UAu9Z1H.png" height="283"> <img src="https://i.imgur.com/FVhLKr4.png" height="283">
 
 #### Device is not checking in
 Look in the device manager and check the "Last Checked In" time.  If the device isn't checking in, look at the device to see why that device is not checking in.  It may be experiencing WiFi issues, or perhaps it's battery is dead.  Perhaps it is pointed to the wrong URL.  See if there is an error on the console of the wall-ink device that may be helpful.  See the [troubleshooting article for Wall-ink devices](https://github.com/caedm/wall-ink/wiki/Troubleshooting) for more information.  It may also be useful to visit the [wall-ink-server logs](https://github.com/caedm/wall-ink-server/wiki/Troubleshooting#server-logs) to see a history of when it has checked in and if any errors were reported.
