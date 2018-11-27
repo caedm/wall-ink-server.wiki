@@ -10,7 +10,7 @@ This can be caused by a number of problems.  The device database might not be ac
 This most likely means that your database has no table it it.  Make sure you have created the appropriate device database table in the installation instructions.
 
 ### Wall-ink device is not getting an image
-There are a number of reasons why a wall-ink device is not getting an image.  
+There are a number of reasons why a wall-ink device is not getting an image.  Several of these situations are listed below.
 
 #### Plugin not creating the image
 The first place to start when troubleshooting plugin issues is to bring up the device settings page for a wall-ink device in the device manager.  This php page, ```edit_device.php``` will display a png formatted picture of the image as created by the selected plugin for that particular resource_id, layout, display orientation, etc.  If this png is displaying properly, then the plugin is working properly.  If the png file is not displaying, check the web server logs and try [turning on wall-ink-server debugging](https://github.com/caedm/wall-ink-server/wiki/Troubleshooting#wall-ink-server-debug-mode).
