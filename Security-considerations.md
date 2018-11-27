@@ -9,5 +9,5 @@ The main motivation for implementing this system was to stop unauthorized images
 ## htaccess files
 Properly configured htaccess files are the only thing stopping others from accessing your device manager website,  your settings.cfg file, and all other files on your wall-ink-server website.  If you want to keep these files and web pages to yourself, make sure that your htaccess files are configured properly for your environment.  It is highly recommended that you test the security of especially your settings files to make sure your database passwords are not world readable.  There also may be apikeys or other passwords involved in your plugins which would also need to be protected by htaccess files.  The defaults may work in some environments, but should be verified in your environment.
 
-## input sanitation
-Files that take input and are publicly available (such as get_image.php) have their inputs sanitized. This should protect against SQL injection attacks. Buffer overflows shouldn't be possible against PHP programs, but if they were, this sanitation should protect against those too.
+## Input sanitation
+Files on the server that take input and are publicly available (such as get_image.php) have their inputs sanitized. This should protect against SQL injection attacks. Buffer overflows shouldn't be possible against PHP programs, but if they were, this sanitation should protect against those too.
