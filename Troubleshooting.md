@@ -1,6 +1,6 @@
 ### Wall-ink-server debug mode
 
-If you are experiencing problems with the device manager website, it is highly recommended to turn on "debugging mode" in [settings.cfg](https://github.com/caedm/wall-ink-server/wiki/settings.cfg).
+If you are experiencing problems with the device manager website, or downloading an image onto a wall-ink device, it is highly recommended to turn on the wall-ink-server "debug mode" in [settings.cfg](https://github.com/caedm/wall-ink-server/wiki/settings.cfg).  This enables php to send error messages to a web browser.  It is not necessarily a good idea to leave debug mode on permanently, because it can be used by hackers to help penetrate your system.
 
 ### Cannot load wall-ink-server website, the page is just blank.
 
