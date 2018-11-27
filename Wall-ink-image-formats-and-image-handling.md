@@ -34,8 +34,8 @@ The "wink" or wall-ink file format is unique to this project.
 
 ### Wink file header
 The Wink header consists of four distinct chunks.  These four chunks are concatenated together into a 48-byte header. All values in the header are little endian.  This 48-byte header is concatenated to the raw image file to make a complete "wink" formatted file.  The size of the raw image file will depend on the resolution of the image.
-#### Header chunk 1
-The purpose of chunk 1 is to ensure that there is no data corruption in the transfer of the time data contained in chunks 2 and 3.  If a single bit were to be flipped in chunk 3, the wall-ink device could be instructed to sleep for years instead of seconds or minutes.  Chunk 1 is 20 bytes and is created by using the following formula:
+#### Header chunk 1: Message Authentication Code
+The purpose of chunk 1 is to ensure that there is no data corruption in the transfer of the time data contained in chunks 2 and 3.  If a single bit were to be flipped in chunk 3, the wall-ink device could be instructed to sleep for years instead of seconds or minutes.  The message authentication code contained in chunk 1 also verifies that the wink file was received from a machine with an identical image key.  Chunk 1 is 20 bytes and is created by using the following formula:
 
 ```sha1( sha1(chunk2 . chunk3) . sha1(image_key) )```
 
