@@ -34,8 +34,8 @@ The "wink" or wall-ink file format is unique to this project.
 
 ### Wink file header
 The Wink header consists of four distinct chunks.  These four chunks are concatenated together into a 48-byte header. All values in the header are little endian.  This 48-byte header is concatenated to the raw image file to make a complete "wink" formatted file.  The size of the raw image file will depend on the resolution of the image.
-#### Header chunk 1: Message Authentication Code
-The purpose of chunk 1 is to ensure that there is no data corruption in the transfer of the time data contained in chunks 2 and 3.  If a single bit were to be flipped in chunk 3, the wall-ink device could be instructed to sleep for years instead of seconds or minutes.  The message authentication code contained in chunk 1 also verifies that the wink file was received from a machine with an identical image key.  Chunk 1 is 20 bytes and is created by using the following formula:
+#### Header chunk 1: Time data message authentication code
+The purpose of chunk 1 is to ensure that there is no data corruption in the transfer of the time data contained in chunks 2 and 3.  If a single bit were to be flipped in chunk 3, the wall-ink device could be instructed to sleep for years instead of seconds or minutes.  The message authentication code contained in chunk 1 also verifies that the first 28 bytes of the wink file were created by a machine with an identical image key.  Chunk 1 is 20 bytes and is created by using the following formula:
 
 ```sha1( sha1(chunk2 . chunk3) . sha1(image_key) )```
 
@@ -45,7 +45,7 @@ In the above statement, the function sha1() calculates the sha1 hash and a perio
 Chunk 2 is just the current Unix time from the web server.  This chunk is 4 bytes in size.  This data is used by the wall-ink devices to make adjustments to it's internal time calculations. See the discussion on [clock skew] for more information.
 #### Header chunk 3:  Wake-up time
 Chunk 3 is the time the wall-ink device is to wake up.  It is in Unix time format and is 4 bytes in size. The wall-ink device calculates how many microseconds it should deep sleep based on the current Unix time in Chunk 2, the wake-up time in Chunk 3, and the measured [clock skew](https://github.com/caedm/wall-ink/wiki/Sleeping-and-clock-skew).
-#### Header chunk 4:  Raw image hash
+#### Header chunk 4:  Image message authentication code
 Chunk 4 is used to verify the integrity of the raw image, and that it is from a server that shares the same image key.  Chunk 4 is 20 bytes in size and is calculated by using the following procedure:
 
 ```sha1( sha1(raw_image) . sha1(image_key) )```
