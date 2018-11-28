@@ -52,7 +52,7 @@ This field allows Nagios monitoring to know if a device is to be monitored or no
 Used in conjunction with device_id to identify a unique device between the monitoring table and the devices table
 
 #### next_check_in
-Next_checkin contains the Unix time stamp of when a particular wall-ink device is supposed to check back in with the server for an update.  This field is not populated when a wall-ink device checks in, but instead when the Nagios checkin script pretends to be that device.  See the [Nagios monitoring documentation](https://github.com/caedm/wall-ink-server/wiki/Nagios-monitoring) for more details.
+Next_check_in contains the Unix time stamp of when a particular wall-ink device is supposed to check back in with the server for an update.  This field is not populated when a wall-ink device checks in, but instead when the Nagios checkin script pretends to be that device.  See the [Nagios monitoring documentation](https://github.com/caedm/wall-ink-server/wiki/Nagios-monitoring) for more details.
 
 
 
