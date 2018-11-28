@@ -48,9 +48,6 @@ Screen width of a wall-ink device in pixels.  This field is updated by a wall-in
 This field allows Nagios monitoring to know if a device is to be monitored or not.  This allows systems administrators to choose if they want to be notified if a particular wall-ink device is not checking in on time.
 
 ## Monitoring table
-#### device_id
-Identical to the field containing the same wall-ink device from the devices table
-
 #### mac_address
 Used in conjunction with device_id to identify a unique device between the monitoring table and the devices table
 
