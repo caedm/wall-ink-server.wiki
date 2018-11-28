@@ -1,3 +1,18 @@
+The voltage monitoring system built in to the wall-ink server is optional.  It uses a RRDTool and a cron to create graphs showing historical voltage values of all wall-ink devices reporting to a server.  This can be useful to monitor batteries and make decisions regarding battery replacement.  To install and configure voltage monitoring, see the [readme.md](https://github.com/caedm/wall-ink-server/blob/master/readme.md.
+
+# Voltage monitoring files
+
+#### rrd files
+RRDtool uses RRD database files to store data for each wall-ink device.  These files are stored in the folder specified in the ```rrdDirectory``` entry in [[settings.cfg]] file on the wall-ink-server.  There is a <mac_address>.rrd file for each wall-ink device.
+
+#### png files
+Graphs representing the data in the RRD database files are stored at <wall-ink-web-root>/voltage_monitor/data/ to be used by the voltage monitoring console in the device manager.
+
+#### voltage_charts.php
+This php script make a webpage using all of the png files created from the RRD database files.  A link to this script is in the device manager.
+
+#### collect_data.sh cron script
+The script <wall-ink-server-directory>/voltage_monitor/collect_data.sh should be run every 30 minutes to collect data to populate the RRDtool RRD database files.  See [readme.md](https://github.com/caedm/wall-ink-server/blob/master/readme.md) for installation instructions.
 
 # Example voltage monitoring console.
 This is an example voltage monitoring console.  Each row of images represents one wall-ink device.  The left image is the battery voltages reported in the last week.  The middle image is the battery voltages summarized for the last month, and the right image is the battery voltage summarized for the last year.
