@@ -1,6 +1,6 @@
 Troubleshooting issues on a wall-ink-server may involve troubleshooting a wall-ink device as well.  Please realize that some relevant discussion may be found in the [wall-ink device troubleshooting article](https://github.com/caedm/wall-ink/wiki/Troubleshooting).
 
-## Troubleshooting tools
+## Server troubleshooting tools
 
 ### Wall-ink-server debug mode
 
@@ -11,6 +11,9 @@ Two types of logs are useful when troubleshooting issues with a wall-ink-server,
 
 ### Manually check get_image.php
 If images appear properly in the device manager for a device with a selected plugin and resource_id, but they don't appear on the device, it is highly recommended to [manually download the wink file from a web browser](https://github.com/caedm/wall-ink-server/wiki/get_image.php#manually-check-the-operation-of-the-get_imagephp-script).
+
+### Checking plugin operation using the device manager
+The easiest way to see if a plugin is working correctly is using the device manager website and see if it can correctly produce images using the plugin, the resource_id, and the layout specified.  See the [instructions below](https://github.com/caedm/wall-ink-server/wiki/Troubleshooting#plugin-not-creating-the-image) for more details.
 
 ## Common issues
 
