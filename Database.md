@@ -13,9 +13,12 @@ The resource_id is an identifier that tells a plugin which resource a particular
 Device type, sometimes referred to as "layout" lets a plugin know which layout or formatting to use for an image displayed on a device.  The plugin may use the layout for screen sizing, how to organize text on the screen, which fonts to use, and how long to display an image for.  A plugin can display any image it wants, for any period of time, given the resource_id and the device_type, or layout.  Layouts for a particular plugin and resource are selected in the device manager.
 
 #### mac_address
-This is the MAC address a the wall-ink device.  The wall-ink devices pass their MAC address to the wall-ink-server when they check in and ask for an image.  The wall-ink server queries the devices table and finds which plugin, resource_id and layout to use to build a Wink file to return.
+This is the MAC address a the wall-ink device.  The wall-ink devices pass their MAC address to the wall-ink-server when they [check in and ask for an image](https://github.com/caedm/wall-ink-server/wiki/Wall-ink-image-formats-and-image-handling#server-processing-of-images).  The wall-ink server queries the devices table and finds which plugin, resource_id and layout to use to build a Wink file to return.
 
 #### voltage
 This is the voltage of the wall-ink device as reported when the device last checked in.  The voltage may be stored using the [voltage monitoring tool](https://github.com/caedm/wall-ink-server/wiki/Voltage-monitoring).
+
+#### orientation
+The case for the [7.5" wall-ink device](https://github.com/caedm/wall-ink/wiki/7.5%22-Wall-ink-device) was designed to operate the Waveshare 7.5" screen upside-down.  Because of this, all images are flipped up-side down before sending them to the device.  This field in the database keeps track of whether or not to flip the image.
 
 
