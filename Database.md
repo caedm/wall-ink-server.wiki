@@ -2,7 +2,7 @@
 
 The wall-ink-server contains two database tables; **devices** and **monitoring**.  The devices table contains information about all of the wall-ink devices that have been added to the wall-ink-server.  The monitoring table is used for Nagios monitoring of the wall-ink-server.  The [deviceDatabaseUsername](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg#devicedatabaseusername) [specified in settings.cfg](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg) requires read and write access to the devices table.  After creating the monitoring table in the sql_setup.sh script, the deviceDatabaseUsername account does not need to read or write to the monitoring table.  The user used for Nagios monitoring requires readonly access to the devices table, and write access to the monitoring table.  
 
-For exact definitions of the tables, including field lenghts, etc see the [sql_setup.sh](https://github.com/caedm/wall-ink-server/blob/master/sql_setup.sh) script in the Github repository.
+For exact definitions of the tables, including field lenghts, etc, see the [sql_setup.sh](https://github.com/caedm/wall-ink-server/blob/master/sql_setup.sh) script in the Github repository.
 
 ## Devices table
 #### device_id
