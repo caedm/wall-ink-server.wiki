@@ -6,7 +6,7 @@ For exact definitions of the tables, including field lenghts, etc, see the [sql_
 
 ## Devices table
 #### device_id
-A simple autoincremented integer associated with each device in the devices table
+A simple autoincremented integer associated with each device in the devices table. Used by the view_devices.php and edit_device.php pages as a unique ID.
 
 #### resource_id
 The resource_id is an identifier that tells a plugin which resource a particular device is tied to.  For instance, if a device is using the Google calendar plugin, the resource_id would be the identifier for a particular Google calendar.  If the static_images plugin is selected, the resource_id would identify which folder of images to display.  If the Booked plugin is selected, the resource_id identifies which Booked resource to display a schedule for.
