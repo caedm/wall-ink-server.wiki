@@ -12,7 +12,7 @@ A simple autoincremented integer associated with each device in the devices tabl
 The resource_id is an identifier that tells a plugin which resource a particular device is tied to.  For instance, if a device is using the Google calendar plugin, the resource_id would be the identifier for a particular Google calendar.  If the static_images plugin is selected, the resource_id would identify which folder of images to display.  If the Booked plugin is selected, the resource_id identifies which Booked resource to display a schedule for.
 
 #### device_type (or layout)
-Device type, sometimes referred to as "layout" lets a plugin know which layout or formatting to use for an image displayed on a device.  The plugin may use the layout for screen sizing, how to organize text on the screen, which fonts to use, and how long to display an image for.  A plugin can display any image it wants, for any period of time, given the resource_id and the device_type, or layout.  Layouts for a particular plugin and resource are selected in the device manager.
+device_type, sometimes referred to as "layout" lets a plugin know which layout or formatting to use for an image displayed on a device.  The plugin may use the layout for screen sizing, how to organize text on the screen, which fonts to use, and how long to display an image for.  A plugin can display any image it wants, for any period of time, given the resource_id and the device_type, or layout.  Layouts for a particular plugin and resource are selected in the device manager.
 
 #### mac_address
 This is the MAC address a the wall-ink device.  The wall-ink devices pass their MAC address to the wall-ink-server when they [check in and ask for an image](https://github.com/caedm/wall-ink-server/wiki/Wall-ink-image-formats-and-image-handling#server-processing-of-images).  The wall-ink server queries the devices table and finds which plugin, resource_id and layout to use to build a Wink file to return.
@@ -24,13 +24,13 @@ This is the voltage of the wall-ink device as reported when the device last chec
 The case for the [7.5" wall-ink device](https://github.com/caedm/wall-ink/wiki/7.5%22-Wall-ink-device) was designed to operate the Waveshare 7.5" screen upside-down.  Because of this, all images are flipped up-side down before sending them to the device.  This field in the database keeps track of whether or not to flip the image.
 
 #### last_checked_in
-Last_checked_in is a Unix time stamp of the last time a particular wall-ink device asked for an image from the wall-ink-server.  
+last_checked_in is a Unix time stamp of the last time a particular wall-ink device asked for an image from the wall-ink-server.  
 
 #### batteries_replaced_date
 This field is updated with the current Unix time stamp when a significantly higher voltage is recorded compared with the previous entry in the database.  This number is used so systems administrators can see how long batteries are lasting in various devices to help diagnose hardware problems.
 
 #### firmware_version
-Firmware_version keeps track of the last reported firmware version of each device.  This helps systems administrators keep track of firmware versions of all their devices in the [device manager](https://github.com/caedm/wall-ink-server/wiki/Device-manager).
+firmware_version keeps track of the last reported firmware version of each device.  This helps systems administrators keep track of firmware versions of all their devices in the [device manager](https://github.com/caedm/wall-ink-server/wiki/Device-manager).
 
 #### Scheduling_system (or plugin)
 The scheduling_system field keeps track of which plugin is used for a particular device.
@@ -52,7 +52,7 @@ This field allows Nagios monitoring to know if a device is to be monitored or no
 Used in conjunction with device_id to identify a unique device between the monitoring table and the devices table
 
 #### next_check_in
-Next_check_in contains the Unix time stamp of when a particular wall-ink device is supposed to check back in with the server for an update.  This field is not populated when a wall-ink device checks in, but instead when the Nagios checkin script pretends to be that device.  See the [Nagios monitoring documentation](https://github.com/caedm/wall-ink-server/wiki/Nagios-monitoring) for more details.
+next_check_in contains the Unix time stamp of when a particular wall-ink device is supposed to check back in with the server for an update.  This field is not populated when a wall-ink device checks in, but instead when the Nagios checkin script pretends to be that device.  See the [Nagios monitoring documentation](https://github.com/caedm/wall-ink-server/wiki/Nagios-monitoring) for more details.
 
 
 
