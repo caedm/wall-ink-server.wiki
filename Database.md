@@ -1,6 +1,6 @@
 ## Database tables, usernames and permissions
 
-The wall-ink-server contains two database tables; **devices** and **monitoring**.  The devices table contains information about all of the wall-ink devices that have been added to the wall-ink-server.  The monitoring table is used for Nagios monitoring of the wall-ink-server.  The [deviceDatabaseUsername](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg#devicedatabaseusername) [specified in settings.cfg](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg) requires read and write access to the devices table.  After creating the monitoring table in the sql_setup.sh script, the deviceDatabaseUsername account does not need to read or write to the monitoring table.  The user used for Nagios monitoring requires readonly access to the devices table, and write access to the monitoring table.  
+The wall-ink-server contains two database tables; **devices**, and **monitoring**.  The devices table contains information about all of the wall-ink devices that have been added to the wall-ink-server.  The monitoring table is used for Nagios monitoring of the wall-ink-server.  The [deviceDatabaseUsername](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg#devicedatabaseusername) [specified in settings.cfg](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg) requires read and write access to the devices table.  After creating the monitoring table in the sql_setup.sh script, the deviceDatabaseUsername account does not need to read or write access to the monitoring table.  The user used for Nagios monitoring requires readonly access to the devices table, and read and write access to the monitoring table.  There are two tables with two separate users to ensure that the Nagios script does no damage to the devices table.  Sometimes in enterprise situations, monitoring is handled by a separate group and should not be able to damage production data.
 
 For exact definitions of the tables, including field lenghts, etc, see the [sql_setup.sh](https://github.com/caedm/wall-ink-server/blob/master/sql_setup.sh) script in the Github repository.
 
@@ -50,6 +50,9 @@ This field allows Nagios monitoring to know if a device is to be monitored or no
 ## Monitoring table
 #### device_id
 Identical to the field containing the same wall-ink device from the devices table
+
+mac_address
+Used in conjunction with device_id to identify a unique device between the monitoring table and the devices table
 
 #### next_checkin
 Next_checkin contains the Unix time stamp of when a particular wall-ink device is supposed to check back in with the server for an update.  This field is not populated when a wall-ink device checks in, but instead when the Nagios checkin script pretends to be that device.  See the [Nagios monitoring documentation](https://github.com/caedm/wall-ink-server/wiki/Nagios-monitoring) for more details.
