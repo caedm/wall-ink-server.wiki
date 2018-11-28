@@ -1,4 +1,4 @@
-The voltage monitoring system built in to the wall-ink server is optional.  It uses a RRDTool and a cron to create graphs showing historical voltage values of all wall-ink devices reporting to a server.  This can be useful to monitor batteries and make decisions regarding battery replacement.  To install and configure voltage monitoring, see the [readme.md](https://github.com/caedm/wall-ink-server/blob/master/readme.md.
+The voltage monitoring system built in to the wall-ink server is optional.  It uses a RRDTool and a cron to create graphs showing historical voltage values of all wall-ink devices reporting to a server.  This can be useful to monitor batteries and make decisions regarding battery replacement.  To install and configure voltage monitoring, see the [readme.md](https://github.com/caedm/wall-ink-server/blob/master/readme.md).
 
 # Voltage monitoring files
 
