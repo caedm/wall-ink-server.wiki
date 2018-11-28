@@ -47,7 +47,12 @@ Screen width of a wall-ink device in pixels.  This field is updated by a wall-in
 #### is_production
 This field allows Nagios monitoring to know if a device is to be monitored or not.  This allows systems administrators to choose if they want to be notified if a particular wall-ink device is not checking in on time.
 
+## Monitoring table
+#### device_id
+Identical to the field containing the same wall-ink device from the devices table
 
+#### next_checkin
+Next_checkin contains the Unix time stamp of when a particular wall-ink device is supposed to check back in with the server for an update.  This field is not populated when a wall-ink device checks in, but instead when the Nagios checkin script pretends to be that device.  See the [Nagios monitoring documentation](https://github.com/caedm/wall-ink-server/wiki/Nagios-monitoring) for more details.
 
 
 
