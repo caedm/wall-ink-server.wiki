@@ -51,7 +51,7 @@ This field allows Nagios monitoring to know if a device is to be monitored or no
 #### device_id
 Identical to the field containing the same wall-ink device from the devices table
 
-mac_address
+#### mac_address
 Used in conjunction with device_id to identify a unique device between the monitoring table and the devices table
 
 #### next_checkin
