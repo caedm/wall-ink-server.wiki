@@ -2,6 +2,8 @@
 
 The wall-ink-server contains two database tables; **devices** and **monitoring**.  The devices table contains information about all of the wall-ink devices that have been added to the wall-ink-server.  The monitoring table is used for Nagios monitoring of the wall-ink-server.  The [deviceDatabaseUsername](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg#devicedatabaseusername) [specified in settings.cfg](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg) requires read and write access to the devices table.  After creating the monitoring table in the sql_setup.sh script, the deviceDatabaseUsername account does not need to read or write to the monitoring table.  The user used for Nagios monitoring requires readonly access to the devices table, and write access to the monitoring table.  
 
+For exact definitions of the tables, including field lenghts, etc see the [sql_setup.sh](https://github.com/caedm/wall-ink-server/blob/master/sql_setup.sh) script in the Github repository.
+
 ## Devices table
 #### device_id
 A simple autoincremented integer associated with each device in the devices table
@@ -9,7 +11,7 @@ A simple autoincremented integer associated with each device in the devices tabl
 #### resource_id
 The resource_id is an identifier that tells a plugin which resource a particular device is tied to.  For instance, if a device is using the Google calendar plugin, the resource_id would be the identifier for a particular Google calendar.  If the static_images plugin is selected, the resource_id would identify which folder of images to display.  If the Booked plugin is selected, the resource_id identifies which Booked resource to display a schedule for.
 
-#### device_type
+#### device_type (or layout)
 Device type, sometimes referred to as "layout" lets a plugin know which layout or formatting to use for an image displayed on a device.  The plugin may use the layout for screen sizing, how to organize text on the screen, which fonts to use, and how long to display an image for.  A plugin can display any image it wants, for any period of time, given the resource_id and the device_type, or layout.  Layouts for a particular plugin and resource are selected in the device manager.
 
 #### mac_address
@@ -20,5 +22,33 @@ This is the voltage of the wall-ink device as reported when the device last chec
 
 #### orientation
 The case for the [7.5" wall-ink device](https://github.com/caedm/wall-ink/wiki/7.5%22-Wall-ink-device) was designed to operate the Waveshare 7.5" screen upside-down.  Because of this, all images are flipped up-side down before sending them to the device.  This field in the database keeps track of whether or not to flip the image.
+
+#### last_checked_in
+Last_checked_in is a Unix time stamp of the last time a particular wall-ink device asked for an image from the wall-ink-server.  
+
+#### batteries_replaced_date
+This field is updated with the current Unix time stamp when a significantly higher voltage is recorded compared with the previous entry in the database.  This number is used so systems administrators can see how long batteries are lasting in various devices to help diagnose hardware problems.
+
+#### firmware_version
+Firmware_version keeps track of the last reported firmware version of each device.  This helps systems administrators keep track of firmware versions of all their devices in the [device manager](https://github.com/caedm/wall-ink-server/wiki/Device-manager).
+
+#### Scheduling_system (or plugin)
+The scheduling_system field keeps track of which plugin is used for a particular device.
+
+#### Notes
+The notes field is used in the device manager for systems administrators to keep notes on a particular wall-ink device.  It may include location information, like "West Entrance".  In some cases it may contain information about hardware issues, or who currently owns or has possession of the device.
+
+#### Height
+Screen height of a wall-ink device in pixels.  This field is updated by a wall-ink device when it checks in.
+
+#### Width
+Screen width of a wall-ink device in pixels.  This field is updated by a wall-ink device when it checks in.
+
+#### is_production
+This field allows Nagios monitoring to know if a device is to be monitored or not.  This allows systems administrators to choose if they want to be notified if a particular wall-ink device is not checking in on time.
+
+
+
+
 
 
