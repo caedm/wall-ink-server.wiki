@@ -7,6 +7,8 @@ In the example below, the wink file was generated omitting two required paramete
 <img src="https://i.imgur.com/ofEtIsL.png" height="233">
 <img src="https://i.imgur.com/GGMvUqq.png" height="233">
 
+If no wink file is offered to download, try [verifying that the plugin is working](https://github.com/caedm/wall-ink-server/wiki/Troubleshooting#plugin-not-creating-the-image).  Check the web server logs, and turn on [wall-ink-server debug mode](https://github.com/caedm/wall-ink-server/wiki/Troubleshooting#wall-ink-server-debug-mode).
+
 ## Base URL
 The base URL is the location on the wall-ink server where the get_image.php script is located.  It is stored in the EEPROM of the wall-ink device.  It is set in the Admin mode console of the device, and will also be set by flashing the device IF the EEPROM has been cleared prior to flashing.  The base URL should be in the following format:
 
