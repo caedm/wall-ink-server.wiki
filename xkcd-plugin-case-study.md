@@ -62,7 +62,7 @@ We now steal the ImageMagick "convert" command line code from the static_images 
 ``` `convert $source_image -rotate 180 -negate -resize $size\! $pbm`;```
 
 ### Adding the random comic 
-Adding the random comic requires a bit more API work.  We first use the xkcd API to get today's comic and look at the comic number.  We then  choose a random number between 1 and today's comic number.  That randomly chosen number is then used with the xkcd API to get that day's comic. 
+Adding the random comic requires a bit more API work.  We first use the xkcd API to get today's comic json object and look at the comic number.  We then  choose a random number between 1 and today's comic number.  That randomly chosen number is then used with the xkcd API to get that day's comic. This is a slightly different API call than getting today's comic.
 
 We use an if statement to run the random comic code if the resource_id is "2" (as defined in our array in getResources), and if the resource_id is anything but "2", just return today's comic.  The part of getImage that returns the $comic_image_url looks like this now:
 
