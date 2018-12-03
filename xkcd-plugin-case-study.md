@@ -115,3 +115,6 @@ Append the text below at the bottom of the settings.cfg.  The comments starting 
 xkcdPluginActive="true"
 #
 ```
+
+## Run make and test the plugin
+Go to the root of your wall-ink-server directory and run "make".  If everything is in the right place, the plugin should work now.  If it doesn't work, see troubleshooting to figure out what went wrong.
