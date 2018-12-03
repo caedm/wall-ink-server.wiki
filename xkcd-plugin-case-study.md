@@ -10,7 +10,7 @@ This article is meant as a "cheat sheet" example to quickly get a new plugin up 
 
 1.  Now the plugin needs a unique "plugin" index in the public function ["getIndex"](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#getindex).  The number 5 has not been used yet, so we are going to replace ```return 4``` with ```return 5```. Make sure there are no plugins with an index of 5 on your system before using "5".
 
-1.  Our new plugin needs a relevant name returned by the [getName](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#getname) function.  Edit the getName function to ```return xkcd``` instead of ```return Static Images```.
+1.  Our new plugin needs a relevant name returned by the [getName](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#getname) function.  Edit the getName function to ```return "xkcd"``` instead of ```return "Static Images"```.
 
 1. Change the [isActive](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#isactiveconfig) function to include a new config parameter that will live in the settings.cfg file.  In this case, we will rename ```simpleTextPluginActive``` to ```xkcdPluginActive```.  We will add the "xkcdPluginActive parameter to settings.cfg file in a later step.
 
