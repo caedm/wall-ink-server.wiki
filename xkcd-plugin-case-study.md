@@ -8,7 +8,10 @@ This article is meant as a "cheat sheet" to quickly get a new plugin up and runn
 
 1.  Now the plugin needs a unique "plugin" index in the public function "getIndex".  The number 5 has not been used yet, so we are going to replace ```return 4``` with ```return 5```.
 
-1.  Our new plugin needs a name returned by the getName function.  Edit the getName function to ```return xkcd``` instead of ```return Static Images```.
+1.  Our new plugin needs a relevant name returned by the getName function.  Edit the getName function to ```return xkcd``` instead of ```return Static Images```.
+
+1. Change the isActive function to include a new config parameter that will live in the settings.cfg file.  In this case, we will rename "
+
 
 
 
