@@ -122,6 +122,7 @@ xkcdPluginActive="true"
 Go to the root of your wall-ink-server directory and run "make".  If everything is in the right place, the plugin should work now.  If it doesn't work, check the instructions above and perhaps see troubleshooting to figure out what went wrong.
 
 ## Full xkcd.php code for reference
+If you want to use this code, don't forget you will need to edit the settings.cfg file and run "make" before this will work.
 ```
 <?php
 require_once("$_SERVER[DOCUMENT_ROOT]/plugin_dependencies/iPlugin.php");
