@@ -41,6 +41,9 @@ This function takes in some information about a wall-ink device, and returns the
 #### getDeviceType($device)
 This function takes in some information about a wall-ink device, and returns some HTML that will be displayed on the edit_device page to help an admin choose what type of device it is (the name of this function is a little confusing). If you're implementing a scheduling plugin, you'll probably be able to copy/paste an existing plugin's getDeviceType function. If you run into difficulties, please contact one of the project's developers.
 
+## Creating a new plugin case study
+Watch step-by-step as a new plugin is created by altering a couple of existing plugins to create a new plugin to display xkcd comics using the xkcd api.  The article includes a check-list of everything necessary to create a new plugin from start to finish.
+
 ## Scheduler plugin functions
 If a new plugin is to use the existing scheduler plugin code, two existing functions are available to speed up the process.
 
