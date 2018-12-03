@@ -15,7 +15,7 @@ This article is meant as a "cheat sheet" to quickly get a new plugin up and runn
 1.  The getResources function needs to return a list of the resource options that this plugin will have.  This plugin will have two options, "Today's Comic" and a "Random Comic".  We remove all code from the existing getResources plugin and add the following lines:
 
 ```    $xkcdOptions = array("1"=>"Today's Comic","2"=>"Random Comic");
-        return $xkcdOptions;'''
+        return $xkcdOptions;```
 
 
 
