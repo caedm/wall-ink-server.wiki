@@ -12,7 +12,7 @@ This article is meant as a "cheat sheet" example to quickly get a new [plugin](h
 
 1.  Our new plugin needs a relevant name returned by the [getName](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#getname) function.  Edit the getName function to ```return "xkcd"``` instead of ```return "Static Images"```.
 
-1. Change the [isActive](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#isactiveconfig) function to include a new config parameter that will live in the settings.cfg file.  In this case, we will rename ```simpleTextPluginActive``` to ```xkcdPluginActive```.  We will add the "xkcdPluginActive parameter to settings.cfg file in a later step.
+1. Change the [isActive](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#isactiveconfig) function to include a new config parameter that will live in the settings.cfg file.  In this case, we will rename ```simpleTextPluginActive``` to ```xkcdPluginActive```.  We will add the "xkcdPluginActive" parameter to [settings.cfg](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg) file in a later step.
 
 1. At the bottom of the script, there are a few lines of code that check to make sure that the new plugin is active, and adds your new plugin to the [array of plugins as defined in iPlugin.php](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#plugin-requirements).  These lines need to be altered to include the new plugin name.  Change ```simpleTextPluginActive``` to ```xkcdPluginActive```, ```$simpleText``` to ```$xkcd```, and ```simpleTextPlugin``` to ```xkcdPlugin```.
 
