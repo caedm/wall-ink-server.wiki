@@ -57,7 +57,7 @@ $source_image = "/tmp/xkcd" . $device["mac_address"] . ".png";
 ```
 We make sure that the the temp file has a unique name (it contains the MAC address of the requesting device) in case multiple wall-ink devices are all using the xkcd plugin simultaneously so images don't get mixed up.
 
-We now steal the ImageMagick code from the static_images plugin to convert and resize the png comic file into a pbm file.
+We now steal the ImageMagick "convert" command line code from the static_images plugin to convert and resize the png comic file into a pbm file.  This line of code will take the temp file downloaded above, and create the necessary pbm file.  That pbm file will be processed like any other plugin to create a wink file.
 
 ``` `convert $source_image -rotate 180 -negate -resize $size\! $pbm`;```
 
