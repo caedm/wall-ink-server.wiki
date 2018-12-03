@@ -26,7 +26,7 @@ if ($config->xkcdPluginActive == "true") {
 
 ## Making a new getResources function
 
-The getResources function needs to return a list of the resource options that this plugin will have.  This function is used by the device manager to populate the resources drop down list.  This plugin will have two statically created resource options, "Today's Comic" and a "Random Comic".  Other plugins are more complex, and return a list of resources queried from an API, such as the google calendar plugin that gets a list of all of the calendars that a user has available.  In this case, we are just assigning two predetermined options.  To do this, we remove all code from the existing getResources plugin and add the following lines below.  This function returns a simple array that has two options; Option 1, which is Today's Comic, and Option 2, which is a random comic.  
+The [getResources](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#getresourcesconfig) function needs to return a list of the resource options that this plugin will have.  This function is used by the device manager to populate the resources drop down list.  This plugin will have two statically created resource options, "Today's Comic" and a "Random Comic".  Other plugins are more complex, and return a list of resources queried from an API, such as the google calendar plugin that gets a list of all of the calendars that a user has available.  In this case, we are just assigning two predetermined options.  To do this, we remove all code from the existing getResources plugin and add the following lines below.  This function returns a simple array that has two options; Option 1, which is Today's Comic, and Option 2, which is a random comic.  
 ```
 //include list of resources.  
 //This plugin will only have two staticly defined resources
@@ -35,7 +35,7 @@ return $xkcdOptions;
 
 ```
 ## Making a new getImage function in xkcd.php plugin
-Now it is time to alter the getImage function.  This is typically the "hard part".  In this example we want to use the xkcd API to get the URL of an xkcd comic, download the comic, and send it to a wall-ink device.  To get today's comic, is pretty simple, we use the following two lines of code to get the URL of today's xkcd comic:
+Now it is time to alter the [getImage](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#getimageconfig-device) function.  This is typically the "hard part".  In this example we want to use the xkcd API to get the URL of an xkcd comic, download the comic, and send it to a wall-ink device.  To get today's comic, is pretty simple, we use the following two lines of code to get the URL of today's xkcd comic:
 
 ```
 //get today's comic json object
@@ -89,7 +89,7 @@ We use an if statement to run the random comic code if the resource_id is "2" (a
         }
 ```
 ## Altering getDeviceType in xkcd.php plugin
-The getDeviceType function is what controls how often the wall-ink device refreshes.  It can also control how plugins display information to the device.  For instance, a device layout could be included that displays the title of the comic, or the date of the comic on the screen.  
+The [getDeviceType](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#getdevicetypedevice) function is what controls how often the wall-ink device refreshes.  It can also control how plugins display information to the device.  For instance, a device layout could be included that displays the title of the comic, or the date of the comic on the screen.  
 
 Each device type option in the getDeviceType function in the simpleText plugin has code that looks like this:
 
