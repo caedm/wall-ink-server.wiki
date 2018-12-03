@@ -32,7 +32,7 @@ $xkcdOptions = array("1"=>"Today's Comic","2"=>"Random Comic");
 return $xkcdOptions;
 
 ```
-## Making a new getImage function
+## Making a new getImage function in xkcd.php plugin
 Now it is time to alter the getImage function.  This is typically the "hard part".  In this example we want to use the xkcd API to get the URL of an xkcd comic, download the comic, and send it to a wall-ink device.  To get today's comic, is pretty simple, we use the following two lines of code to get the URL of today's xkcd comic:
 
 ```
@@ -86,3 +86,19 @@ We use an if statement to run the random comic code if the resource_id is "2" (a
                 $comic_image_url = $json_object->{'img'};
         }
 ```
+## Altering getDeviceType in xkcd.php plugin
+The getDeviceType function is what controls how often the wall-ink device refreshes.  It can also control how plugins display information to the device.  For instance, a device layout could be included that displays the title of the comic, or the date of the comic on the screen.  
+
+Each device type in the getDeviceType function has code that looks like this:
+
+``` $getDeviceType .= "<li>";
+                    $getDeviceType .= "<label for=\"60\">1 hour refresh cycle</label>";
+                    $getDeviceType .= "<input type=\"radio\" id=\"type_60\" name=\"new_device_type\" value=\"60\"";
+                    if ($device['device_type'] == 60 && $device['scheduling_system'] == $this->getIndex()) {
+                        $getDeviceType .= " checked";
+                    }
+                    $getDeviceType .= ">";
+                $getDeviceType .= "</li>";
+```
+
+It is possible to copy and past this text and add new layouts.  In this example, we are adding a couple of new layouts to what the simpleText plugin had.  We are going to add a 3 hour option, and a 1 day option.  We simply take the text above, and replace all instances of "60" with "180" to make the 3-hour option, and replace "60" with "1440" for the 1-day option.  We also have to replace the text "1 hour" with "3 hour" and "1 day" as needed.
