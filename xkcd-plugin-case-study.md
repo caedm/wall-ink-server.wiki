@@ -1,4 +1,5 @@
 This article is meant as a "cheat sheet" example to quickly get a new plugin up and running.  This example modifies the "simple_text.php" plugin to display the latest xkcd comic using the xkcd API.  This exercise was completed in well under an hour by copying and pasting code, and writing a few lines of new code.
+
 <img src="https://i.imgur.com/kZksfbl.png" width="300">
 
 ## Copy existing plugin and rename a few things inside the new xkcd.php plugin
@@ -118,4 +119,4 @@ xkcdPluginActive="true"
 ```
 
 ## Run make and test the plugin
-Go to the root of your wall-ink-server directory and run "make".  If everything is in the right place, the plugin should work now.  If it doesn't work, see troubleshooting to figure out what went wrong.
+Go to the root of your wall-ink-server directory and run "make".  If everything is in the right place, the plugin should work now.  If it doesn't work, check the instructions above and perhaps see troubleshooting to figure out what went wrong.
