@@ -91,14 +91,15 @@ The getDeviceType function is what controls how often the wall-ink device refres
 
 Each device type in the getDeviceType function has code that looks like this:
 
-``` $getDeviceType .= "<li>";
-                    $getDeviceType .= "<label for=\"60\">1 hour refresh cycle</label>";
-                    $getDeviceType .= "<input type=\"radio\" id=\"type_60\" name=\"new_device_type\" value=\"60\"";
-                    if ($device['device_type'] == 60 && $device['scheduling_system'] == $this->getIndex()) {
-                        $getDeviceType .= " checked";
-                    }
-                    $getDeviceType .= ">";
-                $getDeviceType .= "</li>";
+``` 
+$getDeviceType .= "<li>";
+    $getDeviceType .= "<label for=\"60\">1 hour refresh cycle</label>";
+    $getDeviceType .= "<input type=\"radio\" id=\"type_60\" name=\"new_device_type\" value=\"60\"";
+    if ($device['device_type'] == 60 && $device['scheduling_system'] == $this->getIndex()) {
+        $getDeviceType .= " checked";
+    }
+    $getDeviceType .= ">";
+$getDeviceType .= "</li>";
 ```
 
 It is possible to copy and past this text and add new layouts.  In this example, we are adding a couple of new layouts to what the simpleText plugin had.  We are going to add a 3 hour option, and a 1 day option.  We simply take the text above, and replace all instances of "60" with "180" to make the 3-hour option, and replace "60" with "1440" for the 1-day option.  We also have to replace the text "1 hour" with "3 hour" and "1 day" as needed.
