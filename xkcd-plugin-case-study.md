@@ -120,3 +120,150 @@ xkcdPluginActive="true"
 
 ## Run make and test the plugin
 Go to the root of your wall-ink-server directory and run "make".  If everything is in the right place, the plugin should work now.  If it doesn't work, check the instructions above and perhaps see troubleshooting to figure out what went wrong.
+
+## Full xkcd.php code for reference
+```
+<?php
+require_once("$_SERVER[DOCUMENT_ROOT]/plugin_dependencies/iPlugin.php");
+require("$_SERVER[DOCUMENT_ROOT]/config/dbconfig.php");
+
+class xkcdPlugin implements iPlugin {
+
+    public function getIndex() {
+        // The number returned here for this plugin must be unique to this wall-ink-server
+        return 5;
+    }
+    public function getName() {
+        // This is the name of the plugin as it will appear in the device manager
+        return "xkcd";
+    }
+    public function isActive($config) {
+        // Used to see if the plugin is active
+        return $config->xkcdPluginActive;
+    }
+    public function getResources($config) {
+        //include list of resources.  This plugin will only have two staticly defined resources
+        $xkcdOptions = array("1"=>"Today's Comic","2"=>"Random Comic");
+        return $xkcdOptions;
+
+    }
+    public function getImage($config, $device) {
+        //get today's comic json object
+        $json_object = json_decode(`curl https://xkcd.com/info.0.json`);
+
+        if ($device['resource_id'] == 2) {
+                //get today's comic number
+                $today_num = $json_object->{'num'};
+                //choose a random number comic between 1 and today
+                $random_comic_num = rand(1,$today_num);
+                //get url for random comic number https://xkcd.com/1/info.0.json
+                $json_url = "https://xkcd.com/" . $random_comic_num . "/info.0.json";
+                $json_command_line = `curl $json_url`;
+                //retrieve json object of random comic
+                $json_object = json_decode($json_command_line);
+                //get url of image for this random comic
+                $comic_image_url = $json_object->{'img'};
+        } else {  //if anything else, just deliver today's comic
+                $comic_image_url = $json_object->{'img'};
+        }
+
+        //get height and width of image from wall-ink device firmware
+        $width = $device['width'];
+        $height = $device['height'];
+
+        //The size of the image created by ImageMagick below must be reduced by the size of the margin added by the "border"
+        $size = ($width . "x" . $height);
+
+        //if device is set to upside-down, make it so
+        $angle = 0;
+        if ($device['orientation'] == 1) {
+                $angle = 180;
+        }
+
+        //use device type as the number of minutes to sleep for.  If device type not set, assume 1 hour
+        $timeIncrement = 3600;
+        if (isset($device['device_type'])) {
+                $timeIncrement = $device['device_type'] * 60;
+        }
+
+        //calculate the next time the wall-ink device is to check in
+        $nextRefreshTime = $timeIncrement - ($_SERVER['REQUEST_TIME'] % $timeIncrement) +30;
+        $pbm = "$_SERVER[DOCUMENT_ROOT]/image_data/" . $device["mac_address"] . "." . "pbm";
+        $raw = "$_SERVER[DOCUMENT_ROOT]/image_data/" . $device["mac_address"];
+        $comic_image = "$_SERVER[DOCUMENT_ROOT]/image_data/" . $device["mac_address"] . "." . "wink";
+
+        $remote_image = file_get_contents($comic_image_url);
+        $temp_file_name = "/tmp/xkcd" . $device ["mac_address"] . ".png";
+        file_put_contents($temp_file_name,$remote_image);
+        $source_image = "/tmp/xkcd" . $device["mac_address"] . ".png";
+
+        `convert $source_image -rotate 180 -negate -resize $size\! $pbm`;
+        `$_SERVER[DOCUMENT_ROOT]/pbmToRaw.sh $pbm $raw`;
+        `$_SERVER[DOCUMENT_ROOT]/rawToWink $raw $comic_image $width $height $nextRefreshTime`;
+
+        return $comic_image;
+    }
+
+    public function getDeviceType($device) {
+        //There are no device type options for this plugin, it handles it automagickly
+  $getDeviceType = "";
+        $getDeviceType .= "<fieldset class=\"field getdevicetype";
+        if ($device['scheduling_system'] != $this->getIndex()) {
+            $getDeviceType .= " hidden";
+        }
+        $getDeviceType .= "\" data-pluginid=\"";
+        $getDeviceType .= $this->getIndex();
+        $getDeviceType .= "\">";
+            $getDeviceType .= "<legend>Device Type</legend>";
+            $getDeviceType .= "<ul>";
+                //first option
+                $getDeviceType .= "<li>";
+                    $getDeviceType .= "<label for=\"30\">30 minute refresh cycle</label>";
+                    $getDeviceType .= "<input type=\"radio\" id=\"type_30\" name=\"new_device_type\" value=\"30\"";
+                    if ($device['device_type'] == 30 && $device['scheduling_system'] == $this->getIndex()) {
+                        $getDeviceType .= " checked";
+                    }
+                    $getDeviceType .= ">";
+                $getDeviceType .= "</li>";
+
+                $getDeviceType .= "<li>";
+                    $getDeviceType .= "<label for=\"60\">1 hour refresh cycle</label>";
+                    $getDeviceType .= "<input type=\"radio\" id=\"type_60\" name=\"new_device_type\" value=\"60\"";
+                    if ($device['device_type'] == 60 && $device['scheduling_system'] == $this->getIndex()) {
+                        $getDeviceType .= " checked";
+                    }
+                    $getDeviceType .= ">";
+                $getDeviceType .= "</li>";
+
+                $getDeviceType .= "<li>";
+                    $getDeviceType .= "<label for=\"180\">3 hour refresh cycle</label>";
+                    $getDeviceType .= "<input type=\"radio\" id=\"type_180\" name=\"new_device_type\" value=\"180\"";
+                    if ($device['device_type'] == 180 && $device['scheduling_system'] == $this->getIndex()) {
+                        $getDeviceType .= " checked";
+                    }
+                    $getDeviceType .= ">";
+                $getDeviceType .= "</li>";
+
+                 $getDeviceType .= "<li>";
+                    $getDeviceType .= "<label for=\"1440\">1 day refresh cycle</label>";
+                    $getDeviceType .= "<input type=\"radio\" id=\"type_1440\" name=\"new_device_type\" value=\"1440\"";
+                    if ($device['device_type'] == 1440 && $device['scheduling_system'] == $this->getIndex()) {
+                        $getDeviceType .= " checked";
+                    }
+                    $getDeviceType .= ">";
+                $getDeviceType .= "</li>";
+
+            //end of last option
+            $getDeviceType .= "</ul>";
+        $getDeviceType .= "</fieldset>";
+        return $getDeviceType;
+
+    }
+}
+
+if ($config->xkcdPluginActive == "true") {
+    $xkcd= new xkcdPlugin;
+    $plugins[ $xkcd->getIndex() ] = $xkcd;
+}
+?>
+```
