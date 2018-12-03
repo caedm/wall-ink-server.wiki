@@ -89,7 +89,7 @@ We use an if statement to run the random comic code if the resource_id is "2" (a
 ## Altering getDeviceType in xkcd.php plugin
 The getDeviceType function is what controls how often the wall-ink device refreshes.  It can also control how plugins display information to the device.  For instance, a device layout could be included that displays the title of the comic, or the date of the comic on the screen.  
 
-Each device type in the getDeviceType function has code that looks like this:
+Each device type option in the getDeviceType function in the simpleText plugin has code that looks like this:
 
 ``` 
 $getDeviceType .= "<li>";
@@ -102,4 +102,4 @@ $getDeviceType .= "<li>";
 $getDeviceType .= "</li>";
 ```
 
-It is possible to copy and past this text and add new layouts.  In this example, we are adding a couple of new layouts to what the simpleText plugin had.  We are going to add a 3 hour option, and a 1 day option.  We simply take the text above, and replace all instances of "60" with "180" to make the 3-hour option, and replace "60" with "1440" for the 1-day option.  We also have to replace the text "1 hour" with "3 hour" and "1 day" as needed.
+In this example, we are adding a couple of new layouts to what the simpleText plugin had.  We are going to add a 3 hour option, and a 1 day option.  We simply take the text above, and replace all instances of "60" with "180" to make the 3-hour option, and replace "60" with "1440" for the 1-day option.  We also have to replace the text "1 hour" with "3 hour" and "1 day" as needed.
