@@ -67,6 +67,8 @@ function getResourceConfig($config,$device) {
 The font will need to be a font that is available on your web server.  Also note that bitmap fonts will look better on low-resolution e-ink screens.  The margin is the number of pixels of whitespace that will surround the text.  The pointsize is the size of the font used.  The caption is the text to display.  It can contain "\n" newline characters to display multiple lines of text.
 
 The only drawback of this "simple text" plugin, is that it really is limited to simple text.  All text on the screen is limited to being the same font size and font.  It would not be that hard to also create an ImageMagick "Pango" plugin if varying text sizes was important to your project.
+### xkcd plugin
+An example [xkcd plugin](https://github.com/caedm/wall-ink-server/wiki/xkcd-plugin-case-study) was created to show how to create a new plugin.  It is not part of the GitHub repository, but is included here in the documentation as an example. 
 
 ## What is a scheduler plugin?
 The first plugins created for the wall-ink server were specifically designed for scheduling rooms.  Code was written to take a day's a schedule, in a simple text format, and create an up-to-date listing of what was happening in that room.  Additional "scheduler" [plugins can be created fairly easily](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin) by leveraging the existing code that takes text input for the day's schedule and creates a new image for the wall-ink devices on the fly.
