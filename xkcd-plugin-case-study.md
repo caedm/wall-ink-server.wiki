@@ -32,7 +32,7 @@ $xkcdOptions = array("1"=>"Today's Comic","2"=>"Random Comic");
 return $xkcdOptions;
 
 ```
-## The getImage function
+## Making a new getImage function
 Now it is time to alter the getImage function.  This is typically the "hard part".  In this example we want to use the xkcd API to get the URL of an xkcd comic, download the comic, and send it to a wall-ink device.  To get today's comic, is pretty simple, we use the following two lines of code to get the URL of today's xkcd comic:
 
 ```
