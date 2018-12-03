@@ -1,0 +1,19 @@
+This article is meant as a "cheat sheet" to quickly get a new plugin up and running.  This example modifies the "simple_text" plugin to display the latest xkcd comic using the xkcd api.  This exercise was completed in under an hour by copying and pasting code, and writing about 10 lines of new code.
+
+## Copy existing plugin and rename a few things inside the plugin
+1. This plugin started by simply copying the simple_text plugin.
+``` cp simple_text.php xkcd.php```
+
+1. At the top of simple_text.php, rename the class from "simpleTextPlugin" to the name of the new plugin, which in this case is going to be "xkcdPlugin.php".  The new line should appear as ```class xkcdPlugin implements iPlugin() {```
+
+1.  Now the plugin needs a unique "plugin" index in the public function "getIndex".  The number 5 has not been used yet, so we are going to replace ```return 4``` with ```return 5```.
+
+1.  Our new plugin needs a name returned by the getName function.  Edit the getName function to ```return xkcd``` instead of ```return Static Images```.
+
+
+
+
+
+
+
+
