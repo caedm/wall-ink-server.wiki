@@ -20,4 +20,14 @@ This article is meant as a "cheat sheet" to quickly get a new plugin up and runn
 $xkcdOptions = array("1"=>"Today's Comic","2"=>"Random Comic");
 return $xkcdOptions;
 ```
+This is a simple array that has two options; Option 1, which is Today's Comic, and Option 2, which is a random comic.
 
+1.  Now it is time to alter the getImage function.  This is typically the "hard part".  In this example we want to use the xkcd API to get the URL of an xkcd comic, download the comic, and send it to a wall-ink device.  To get today's comic, is pretty simple, we use the following two lines of code to get the URL of today's xkcd comic:
+
+```
+//get today's comic json object
+$json_object = json_decode(`curl https://xkcd.com/info.0.json`);
+//pull the 'img' URL out of the json object 
+//and put it in the $comic_image_url variable
+$comic_image_url = $json_object->{'img'};
+```
