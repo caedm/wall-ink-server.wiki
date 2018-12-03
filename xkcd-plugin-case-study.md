@@ -4,7 +4,7 @@ This article is meant as a "cheat sheet" to quickly get a new plugin up and runn
 1. This plugin started by simply copying the simple_text plugin.
 ``` cp simple_text.php xkcd.php```
 
-1. At the top of simple_text.php, rename the class from "simpleTextPlugin" to the name of the new plugin, which in this case is going to be "xkcdPlugin.php".  The new line should appear as ```class xkcdPlugin implements iPlugin() {```
+1. At the top of the new xkcd.php file, rename the class from "simpleTextPlugin" to the name of the new plugin, which in this case is going to be "xkcdPlugin.php".  The new line should appear as ```class xkcdPlugin implements iPlugin() {```
 
 1.  Now the plugin needs a unique "plugin" index in the public function "getIndex".  The number 5 has not been used yet, so we are going to replace ```return 4``` with ```return 5```.
 
