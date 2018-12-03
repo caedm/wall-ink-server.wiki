@@ -41,7 +41,7 @@ $json_object = json_decode(`curl https://xkcd.com/info.0.json`);
 //pull the 'img' URL out of the json object 
 //and put it in the $comic_image_url variable
 $comic_image_url = $json_object->{'img'};
-
+```
 $comic_image_url gets the url of today's comic in png format such as
 
 ```https://imgs.xkcd.com/comics/popper.png```
@@ -55,4 +55,34 @@ $temp_file_name = "/tmp/xkcd" . $device ["mac_address"] . ".png";
 file_put_contents($temp_file_name,$remote_image);
 $source_image = "/tmp/xkcd" . $device["mac_address"] . ".png";
 ```
+We make sure that the the temp file has a unique name (it contains the MAC address of the requesting device) in case multiple wall-ink devices are all using the xkcd plugin simultaneously so images don't get mixed up.
 
+We now steal the ImageMagick code from the static_images plugin to convert and resize the png comic file into a pbm file.
+
+``` `convert $source_image -rotate 180 -negate -resize $size\! $pbm`;```
+
+### Adding the random comic 
+Adding the random comic requires a bit more API work.  We first use the xkcd API to get today's comic and look at the comic number.  We then  choose a random number between 1 and today's comic number.  That randomly chosen number is then used with the xkcd API to get that day's comic. 
+
+We use an if statement to run the random comic code if the resource_id is "2" (as defined in our array in getResources), and if the resource_id is anything but "2", just return today's comic.  The part of getImage that returns the $comic_image_url looks like this now:
+
+```
+ //get today's comic json object
+        $json_object = json_decode(`curl https://xkcd.com/info.0.json`);
+
+        if ($device['resource_id'] == 2) {
+                //get today's comic number
+                $today_num = $json_object->{'num'};
+                //choose a random number comic between 1 and today
+                $random_comic_num = rand(1,$today_num);
+                //get url for random comic number https://xkcd.com/1/info.0.json
+                $json_url = "https://xkcd.com/" . $random_comic_num . "/info.0.json";
+                $json_command_line = `curl $json_url`;
+                //retrieve json object of random comic
+                $json_object = json_decode($json_command_line);
+                //get url of image for this random comic
+                $comic_image_url = $json_object->{'img'};
+        } else {  //if anything else, just deliver today's comic
+                $comic_image_url = $json_object->{'img'};
+        }
+```
