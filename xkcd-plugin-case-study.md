@@ -107,7 +107,7 @@ $getDeviceType .= "</li>";
 In this example, we are adding a couple of new layouts to what the simpleText plugin had.  We are going to add a 3 hour option, and a 1 day option.  We simply take the text above, and replace all instances of "60" with "180" to make the 3-hour option, and replace "60" with "1440" for the 1-day option.  We also have to replace the text "1 hour" with "3 hour" and "1 day" as needed.
 
 ## Edit settings.cfg to include xkcdPluginActive
-Edit the settings.cfg file. to include the necessary text to declare the plugin "active" or not.
+Edit the [settings.cfg file](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg). to include the necessary text to declare the plugin "active" or not.
 Append the text below at the bottom of the settings.cfg.  The comments starting with # are not necessary, but make the config file much easier to peruse when changing settings.
 
 ```
