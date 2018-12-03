@@ -12,17 +12,28 @@ This article is meant as a "cheat sheet" to quickly get a new plugin up and runn
 
 1. Change the isActive function to include a new config parameter that will live in the settings.cfg file.  In this case, we will rename ```simpleTextPluginActive``` to ```xkcdPluginActive```.  We will add the "xkcdPluginActive parameter to settings.cfg file in a later step.
 
-1.  The getResources function needs to return a list of the resource options that this plugin will have.  This plugin will have two options, "Today's Comic" and a "Random Comic".  We remove all code from the existing getResources plugin and add the following lines:
+1. At the bottom of the script, there are a few lines of code that check to make sure that the new plugin is active, and creates the plugin to run.  These lines need to be altered to include the new plugin name.  Change ```simpleTextPluginActive``` to ```xkcdPluginActive```, ```$simpleText``` to ```$xkcd```, and ```simpleTextPlugin``` to ```xkcdPlugin```.
 
+It should now read:
+```
+if ($config->xkcdPluginActive == "true") {
+    $xkcd= new xkcdPlugin;
+    $plugins[ $xkcd->getIndex() ] = $xkcd;
+}
+```
+
+## Making a new getResources function
+
+The getResources function needs to return a list of the resource options that this plugin will have.  This function is used by the device manager to populate the resources drop down list.  This plugin will have two statically created resource options, "Today's Comic" and a "Random Comic".  Other plugins are more complex, and return a list of resources queried from an API, such as the google calendar plugin that gets a list of all of the calendars that a user has available.  In this case, we are just assigning two predetermined options.  To do this, we remove all code from the existing getResources plugin and add the following lines below.  This function returns a simple array that has two options; Option 1, which is Today's Comic, and Option 2, which is a random comic.  
 ```
 //include list of resources.  
 //This plugin will only have two staticly defined resources
 $xkcdOptions = array("1"=>"Today's Comic","2"=>"Random Comic");
 return $xkcdOptions;
-```
-This is a simple array that has two options; Option 1, which is Today's Comic, and Option 2, which is a random comic.
 
-1.  Now it is time to alter the getImage function.  This is typically the "hard part".  In this example we want to use the xkcd API to get the URL of an xkcd comic, download the comic, and send it to a wall-ink device.  To get today's comic, is pretty simple, we use the following two lines of code to get the URL of today's xkcd comic:
+```
+## The getImage function
+Now it is time to alter the getImage function.  This is typically the "hard part".  In this example we want to use the xkcd API to get the URL of an xkcd comic, download the comic, and send it to a wall-ink device.  To get today's comic, is pretty simple, we use the following two lines of code to get the URL of today's xkcd comic:
 
 ```
 //get today's comic json object
