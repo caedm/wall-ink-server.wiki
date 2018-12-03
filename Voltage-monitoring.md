@@ -14,7 +14,7 @@ This php script make a webpage using all of the png files created from the RRD d
 #### collect_data.sh cron script
 The script "wall-ink-server-directory"/voltage_monitor/collect_data.sh should be run every 30 minutes to collect data to populate the RRDtool RRD database files.  See [readme.md](https://github.com/caedm/wall-ink-server/blob/master/readme.md) for installation instructions.
 
-# Example voltage monitoring console.
+# Example voltage monitoring console
 This is an example voltage monitoring console.  Each row of images represents one wall-ink device.  The left image is the battery voltages reported in the last week.  The middle image is the battery voltages summarized for the last month, and the right image is the battery voltage summarized for the last year.
 
 
