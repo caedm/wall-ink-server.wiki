@@ -41,4 +41,18 @@ $json_object = json_decode(`curl https://xkcd.com/info.0.json`);
 //pull the 'img' URL out of the json object 
 //and put it in the $comic_image_url variable
 $comic_image_url = $json_object->{'img'};
+
+$comic_image_url gets the url of today's comic in png format such as
+
+```https://imgs.xkcd.com/comics/popper.png```
+
+With this URL, we can download the png comic file, and pass it through the same process as the static images plugin to put the png file on the wall-ink device.
+
+We use the following code to download the png file comic to a temporary location for ImageMagick to convert it as necessary:
 ```
+$remote_image = file_get_contents($comic_image_url);
+$temp_file_name = "/tmp/xkcd" . $device ["mac_address"] . ".png";
+file_put_contents($temp_file_name,$remote_image);
+$source_image = "/tmp/xkcd" . $device["mac_address"] . ".png";
+```
+
