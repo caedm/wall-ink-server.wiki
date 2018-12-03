@@ -1,4 +1,4 @@
-This article is meant as a "cheat sheet" example to quickly get a new plugin up and running.  This example modifies the "simple_text.php" plugin to display the latest xkcd comic using the xkcd API.  This exercise was completed in well under an hour by copying and pasting code, and writing a few lines of new code.
+This article is meant as a "cheat sheet" example to quickly get a new [plugin](https://github.com/caedm/wall-ink-server/wiki/Plugin-architecture) up and running.  This example modifies the ["simple_text.php" plugin](https://github.com/caedm/wall-ink-server/wiki/Plugin-architecture#simple-text-plugin) to display the latest [xkcd comic}(https://xkcd.com/) using the [xkcd API](https://xkcd.com/json.html).  This exercise was completed in well under an hour by copying and pasting code, and writing a few lines of new code.
 
 <img src="https://i.imgur.com/kZksfbl.png" width="300">
 
