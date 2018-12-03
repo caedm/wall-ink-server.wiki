@@ -6,7 +6,7 @@ This article is meant as a "cheat sheet" example to quickly get a new plugin up 
 
 1. At the top of the new xkcd.php file, rename the class from "simpleTextPlugin" to the name of the new plugin, which in this case is going to be "xkcdPlugin.php".  The new line should appear as ```class xkcdPlugin implements iPlugin() {```
 
-1.  Now the plugin needs a unique "plugin" index in the public function "getIndex".  The number 5 has not been used yet, so we are going to replace ```return 4``` with ```return 5```.
+1.  Now the plugin needs a unique "plugin" index in the public function "getIndex".  The number 5 has not been used yet, so we are going to replace ```return 4``` with ```return 5```. Make sure there are no plugins with an index of 5 on your system before using "5".
 
 1.  Our new plugin needs a relevant name returned by the getName function.  Edit the getName function to ```return xkcd``` instead of ```return Static Images```.
 
