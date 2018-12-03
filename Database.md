@@ -54,6 +54,8 @@ Used in conjunction with device_id to identify a unique device between the monit
 #### next_check_in
 next_check_in contains the Unix time stamp of when a particular wall-ink device is supposed to check back in with the server for an update.  This field is not populated when a wall-ink device checks in, but instead when the Nagios checkin script pretends to be that device.  See the [Nagios monitoring documentation](https://github.com/caedm/wall-ink-server/wiki/Nagios-monitoring) for more details.
 
+#### missed_count
+missed_count is the number of times a particular wall-ink device has missed a checkin.  Usually Nagios keeps this in it's own database and handles this type of scanario, but allowing the wall-ink-server to monitor the missed count for each device allows for there to only be one monitored wall-ink device object in Nagios.  Instead of there being dozens or hundreds of wall-ink devices in Nagios, there is just one.  You can't monitor wall-ink devices the same way you monitor regular servers, since you can't ping them, and can't run service checks against them.  All you can do is see if they have checked in when they are supposed to.  It makes more sense for one Nagios script to monitor the database and pass on warnings about multiple devices.
 
 
 
