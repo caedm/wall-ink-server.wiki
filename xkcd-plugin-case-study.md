@@ -10,7 +10,14 @@ This article is meant as a "cheat sheet" to quickly get a new plugin up and runn
 
 1.  Our new plugin needs a relevant name returned by the getName function.  Edit the getName function to ```return xkcd``` instead of ```return Static Images```.
 
-1. Change the isActive function to include a new config parameter that will live in the settings.cfg file.  In this case, we will rename "
+1. Change the isActive function to include a new config parameter that will live in the settings.cfg file.  In this case, we will rename ```simpleTextPluginActive``` to ```xkcdPluginActive```.  We will add the "xkcdPluginActive parameter to settings.cfg file in a later step.
+
+1.  The getResources function needs to return a list of the resource options that this plugin will have.  This plugin will have two options, "Today's Comic" and a "Random Comic".  We remove all code from the existing getResources plugin and add the following lines:
+
+```    $xkcdOptions = array("1"=>"Today's Comic","2"=>"Random Comic");
+        return $xkcdOptions;'''
+
+
 
 
 
