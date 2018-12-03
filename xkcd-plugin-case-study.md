@@ -1,6 +1,6 @@
 This article is meant as a "cheat sheet" to quickly get a new plugin up and running.  This example modifies the "simple_text" plugin to display the latest xkcd comic using the xkcd api.  This exercise was completed in under an hour by copying and pasting code, and writing about 10 lines of new code.
 
-## Copy existing plugin and rename a few things inside the plugin
+## Copy existing plugin and rename a few things inside the new xkcd.php plugin
 1. This plugin started by simply copying the simple_text plugin.
 ``` cp simple_text.php xkcd.php```
 
