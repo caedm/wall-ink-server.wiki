@@ -32,6 +32,8 @@ The "wink" or wall-ink file format is unique to this project.
 
 **Image key:**      The passphrase used on both the server and the device to verify communications between server and client.  See [article on image security](https://github.com/caedm/wall-ink-server/wiki/Security-considerations#image-security) for more details.
 
+**mac_address:**    The MAC address of the device receiving the file. It is formatted as a C string with no colons or lowercase letters. For example: "2C3AE84BF392". Note that the null termination character at the end of the string is _not_ hashed.
+
 ### Wink file header
 The Wink header consists of five distinct chunks.  These four chunks are concatenated together into a 68-byte header. All values in the header are little endian.  This 68-byte header is concatenated with the raw image file to make a complete ".wink" formatted file.  The size of the raw image file will depend on the resolution of the image.
 #### Header chunk 1: Time data message authentication code
