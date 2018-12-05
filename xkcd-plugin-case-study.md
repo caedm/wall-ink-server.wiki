@@ -239,7 +239,7 @@ class xkcdPlugin implements iPlugin {
                 $getDeviceType .= "<li>";
                     $getDeviceType .= "<label for=\"180\">3 hour refresh cycle</label>";
                     $getDeviceType .= "<input type=\"radio\" id=\"type_180\" name=\"new_device_type\" value=\"180\"";
-                    if ($device['device_type'] == 180 && $device['scheduling_system'] == $this->getIndex()) {
+                    if ($device['device_type'] == 180 && $device['plugin'] == $this->getIndex()) {
                         $getDeviceType .= " checked";
                     }
                     $getDeviceType .= ">";
