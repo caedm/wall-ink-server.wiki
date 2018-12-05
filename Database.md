@@ -33,7 +33,7 @@ This field is updated with the current Unix time stamp when a significantly high
 firmware_version keeps track of the last reported firmware version of each device.  This helps systems administrators keep track of firmware versions of all their devices in the [device manager](https://github.com/caedm/wall-ink-server/wiki/Device-manager).
 
 #### plugin
-The scheduling_system field keeps track of which plugin is used for a particular device.
+The plugin field keeps track of which plugin is used for a particular device.  In older versions of the code, this field was labeled "scheduling_system".  This field was updated to "plugin" when other types of plugins were created that were not scheduling systems like Google Calendar or Booked.
 
 #### Notes
 The notes field is used in the device manager for systems administrators to keep notes on a particular wall-ink device.  It may include location information, like "West Entrance".  In some cases it may contain information about hardware issues, or who currently owns or has possession of the device.
