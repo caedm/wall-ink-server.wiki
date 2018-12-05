@@ -48,7 +48,7 @@ Chunk 2 is just the current Unix time from the web server.  This chunk is 4 byte
 #### Header chunk 3:  Wake-up time
 Chunk 3 is the time the wall-ink device is to wake up.  It is in Unix time format and is 4 bytes in size. The wall-ink device calculates how many microseconds it should deep sleep based on the current Unix time in Chunk 2, the wake-up time in Chunk 3, and the measured [clock skew](https://github.com/caedm/wall-ink/wiki/Sleeping-and-clock-skew).
 #### Header chunk 4:  Image message authentication code
-Chunk 4 is used to verify the integrity of the raw image, and that it is from a server that shares the same image key. It is also used to allow the device to immediately sleep if the new image is identical to the last one it received. Chunk 4 is 20 bytes in size and is calculated by using the following procedure:
+Chunk 4 is used to verify the integrity of the raw image, and that it is from a server that shares the same image key. It is also used to allow the device to immediately sleep if the new image is identical to the last one it received.  Chunk 4 is 20 bytes in size and is calculated by using the following procedure:
 
 ```sha1( sha1(mac_address) . sha1(raw_image) . sha1(image_key) )```
 
@@ -58,6 +58,7 @@ Chunk 5 is used to verify that the image and time data were created at the same 
 
 ```sha1( sha1(chunk 1 . chunk 2) . sha1(mac_address) . sha1(raw_image) . sha1(image_key) )```
 
+It may be believed that chunk 4 and chunk 5 are redundant and their purposes could be merged, but there is a purpose to them being separate.  The wall-ink device stores chunk 4 in RTC memory when it updates it's e-ink screen. This allows the device to know what image is on the screen without having the memory to store and compare the entire image.  Chunk 4 is unique to a particular image, whereas chunk 5 is unique to an image AND when it was sent.  Chunk 4 is therefore used by the wall-ink device firmware to see if a newly received image is identical in content to what is currently being displayed on the screen.  If the newly received chunk 4 is identical to the chunk 4 stored in RTC memory from the previous screen update, the wall-ink device does not update the screen.  This option saves battery life when identical images are repeatedly sent to the same device.  Chunk 5 is necessary to eliminate hackers from issuing a replay attack where a previously sent legitimate wink file is sent to a wall-ink device at a later date.  
 ## Important Files
 #### makefile
 Builds the code and deploys it to the test server with ```make```; builds the code and deploys it to the live server with ```make deploy```
