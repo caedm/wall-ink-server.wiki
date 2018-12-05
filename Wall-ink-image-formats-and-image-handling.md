@@ -46,7 +46,7 @@ In the above statement, the function sha1() calculates the sha1 hash and a perio
 #### Header chunk 2:  Current Unix time
 Chunk 2 is just the current Unix time from the web server.  This chunk is 4 bytes in size.  This data is used by the wall-ink devices to make adjustments to it's internal time calculations. See the discussion on [clock skew] for more information.
 #### Header chunk 3:  Wake-up time
-Chunk 3 is the time the wall-ink device is to wake up.  It is in Unix time format and is 4 bytes in size. The wall-ink device calculates how many microseconds it should deep sleep based on the current Unix time in Chunk 2, the wake-up time in Chunk 3, and the measured [clock skew](https://github.com/caedm/wall-ink/wiki/Sleeping-and-clock-skew).
+Chunk 3, wake-up time, or [nextTime](https://github.com/caedm/wall-ink/wiki/Firmware#nexttime) is the time the wall-ink device is to wake up.  It is in Unix time format and is 4 bytes in size. The wall-ink device calculates how many microseconds it should deep sleep based on the current Unix time in Chunk 2, the wake-up time in Chunk 3, and the measured [clock skew](https://github.com/caedm/wall-ink/wiki/Sleeping-and-clock-skew).
 #### Header chunk 4:  Image message authentication code
 Chunk 4, or the ["imageHash"](https://github.com/caedm/wall-ink/wiki/Firmware#imagehash) is used to verify the integrity of the raw image, and that it is from a server that shares the same image key. It is also used to allow the device to immediately sleep if the new image is identical to the last one it received.  Chunk 4 is 20 bytes in size and is calculated by using the following procedure:
 
