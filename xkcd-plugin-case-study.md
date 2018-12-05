@@ -209,7 +209,7 @@ class xkcdPlugin implements iPlugin {
         //There are no device type options for this plugin, it handles it automagickly
   $getDeviceType = "";
         $getDeviceType .= "<fieldset class=\"field getdevicetype";
-        if ($device['scheduling_system'] != $this->getIndex()) {
+        if ($device['plugin'] != $this->getIndex()) {
             $getDeviceType .= " hidden";
         }
         $getDeviceType .= "\" data-pluginid=\"";
