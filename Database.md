@@ -38,10 +38,10 @@ The plugin field keeps track of which plugin is used for a particular device.  I
 #### Notes
 The notes field is used in the device manager for systems administrators to keep notes on a particular wall-ink device.  It may include location information, like "West Entrance".  In some cases it may contain information about hardware issues, or who currently owns or has possession of the device.
 
-#### Height
+#### height
 Screen height of a wall-ink device in pixels.  This field is updated by a wall-ink device when it checks in.
 
-#### Width
+#### width
 Screen width of a wall-ink device in pixels.  This field is updated by a wall-ink device when it checks in.
 
 #### is_production
