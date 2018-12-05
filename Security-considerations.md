@@ -19,3 +19,7 @@ Properly configured htaccess files are the only thing stopping others from acces
 
 ## Input sanitation
 Files on the server that take input and are publicly available (such as get_image.php) have their inputs sanitized. This should protect against SQL injection attacks. Buffer overflows shouldn't be possible against PHP programs, but if they were, this sanitation should protect against those too.
+
+## Device security
+
+The [security considerations of the wall-ink device](https://github.com/caedm/wall-ink/wiki/Device-security) itself is discussed in a separate article.
