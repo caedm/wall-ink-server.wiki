@@ -4,7 +4,7 @@ The [wall ink devices](https://github.com/caedm/wall-ink) display whatever image
 
 ####  Man in the middle attacks
 
-An image key is used to create a message authentication code, or MAC, that is included in the wink file header.  The imageKey setting in [settings.cfg](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg) contains the key used to generate the MAC. That same image key is stored on a wall-ink device and is used to verify the validity of an image before it is displayed on it's e-ink screen.  This mechanism will only allow images to be displayed on a wall-ink device where the image key on the server is identical to the image key on the device.
+An image key is used to create a message authentication code, or MAC, that is included in the [wink file header](https://github.com/caedm/wall-ink-server/wiki/Wall-ink-image-formats-and-image-handling#wink-file-header).  The imageKey setting in [settings.cfg](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg) contains the key used to generate the MAC. That same image key is [stored on a wall-ink device](https://github.com/caedm/wall-ink/wiki/Wall-ink-Memory#rtc-memory) and is used to verify the validity of an image before it is displayed on it's e-ink screen.  This mechanism will only allow images to be displayed on a wall-ink device where the image key on the server is identical to the image key on the device.
 
 The authentication code in the wink header also uses the network layer 2 MAC address of a wall-ink device to ensure that a wink file created by a server can only be displayed by the intended device, not just any device that uses the same server.
 
