@@ -32,7 +32,7 @@ This field is updated with the current Unix time stamp when a significantly high
 #### firmware_version
 firmware_version keeps track of the last reported firmware version of each device.  This helps systems administrators keep track of firmware versions of all their devices in the [device manager](https://github.com/caedm/wall-ink-server/wiki/Device-manager).
 
-#### Scheduling_system (or plugin)
+#### plugin
 The scheduling_system field keeps track of which plugin is used for a particular device.
 
 #### Notes
