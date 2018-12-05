@@ -35,7 +35,7 @@ The "wink" or wall-ink file format is unique to this project.
 **mac_address:**    The MAC address of the device receiving the file. It is formatted as a C string with no colons or lowercase letters. For example: "2C3AE84BF392". Note that the null termination character at the end of the string is _not_ hashed.
 
 ### Wink file header
-The Wink header consists of four distinct chunks.  These four chunks are concatenated together into a 68-byte header. All values in the header are little endian.  This 68-byte header is concatenated with the raw image file to make a complete ".wink" formatted file.  The size of the raw image file will depend on the resolution of the image.
+The Wink header consists of five distinct chunks.  These five chunks are concatenated together into a 68-byte header. All values in the header are little endian.  This 68-byte header is concatenated with the raw image file to make a complete ".wink" formatted file.  The size of the raw image file will depend on the resolution of the image.
 #### Header chunk 1: Time data message authentication code
 The purpose of chunk 1 is to ensure that there is no data corruption in the transfer of the time data contained in chunks 2 and 3.  If a single bit were to be flipped in chunk 3, the wall-ink device could be instructed to sleep for years instead of seconds or minutes.  The message authentication code contained in chunk 1 also verifies that the first 28 bytes of the wink file were created by a machine with an identical image key, and for a device with that MAC address.  Chunk 1 is 20 bytes and is created by using the following formula:
 
