@@ -33,7 +33,7 @@ The Booked plugin is a scheduler plugin for the [open source scheduler Booked](h
 ### Google Calendar plugin
 <img src= "https://i.imgur.com/eQnoXmg.png"  width="283">
 
-The Google Calendar plugin allows a google calendar to schedule a resource and have that schedule displayed on a wall-ink device.  It uses the same engine as the example plugin and the Booked plugin to create images for the wall-ink devices.
+The Google Calendar plugin allows a google calendar to schedule a resource and have that schedule displayed on a wall-ink device.  It uses the same engine as the example plugin and the Booked plugin to create images for the wall-ink devices.  For an enterprise deployment, it is recommended to create a new Google account for the plugin API to interface with.  Other Google accounts throughout your enterprise can share their calendars with this new Google account that is configured to work with the plugin.  This way, many calendars from multiple Google accounts can all display calendar data, and only one API key and account needs to be configured in the plugin.
 
 ### Static Images plugin
 
