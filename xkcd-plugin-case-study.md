@@ -61,7 +61,7 @@ We make sure that the the temp file has a unique name (it contains the MAC addre
 
 We now steal the ImageMagick "convert" command line code from the static_images plugin to convert and resize the png comic file into a pbm file.  This line of code will take the temp file downloaded above, and create the necessary pbm file.  That pbm file will be processed like any other plugin to create a wink file.
 
-``` `convert $source_image -rotate 180 -negate -resize $size\! $pbm`;```
+``` `convert $source_image -rotate $angle -resize $size\! $pbm`;```
 
 ### Adding the random comic 
 Adding the random comic requires a bit more API work.  We first use the xkcd API to get today's comic json object and look at the comic number.  We then  choose a random number between 1 and today's comic number.  That randomly chosen number is then used with the xkcd API to get that day's comic. This is a slightly different API call than getting today's comic.
