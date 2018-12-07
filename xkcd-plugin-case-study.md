@@ -168,6 +168,9 @@ class xkcdPlugin implements iPlugin {
                 $comic_image_url = $json_object->{'img'};
         }
 
+
+
+
         //get height and width of image from wall-ink device firmware
         $width = $device['width'];
         $height = $device['height'];
@@ -198,9 +201,9 @@ class xkcdPlugin implements iPlugin {
         file_put_contents($temp_file_name,$remote_image);
         $source_image = "/tmp/xkcd" . $device["mac_address"] . ".png";
 
-        `convert $source_image -rotate 180 -negate -resize $size\! $pbm`;
+        `convert $source_image -rotate $angle -resize $size\! $pbm`;
         `$_SERVER[DOCUMENT_ROOT]/pbmToRaw.sh $pbm $raw`;
-        `$_SERVER[DOCUMENT_ROOT]/rawToWink $raw $comic_image $width $height $nextRefreshTime`;
+        `$_SERVER[DOCUMENT_ROOT]/rawToWink $raw $comic_image $width $height $nextRefreshTime $device[mac_address]`;
 
         return $comic_image;
     }
@@ -260,6 +263,8 @@ class xkcdPlugin implements iPlugin {
         return $getDeviceType;
 
     }
+
+
 }
 
 if ($config->xkcdPluginActive == "true") {
