@@ -94,9 +94,11 @@ This directory contains extra files needed to make the various plugins function.
 Binary Linux executable which takes in a file containing information about a screen & its associated room and spits out a .wink image for use on the displays. It uses statically linked libraries, so it should run on most Linux systems.
 #### web/rawToWink
 Binary Linux executable which takes in a raw, binary image and outputs a .wink file for use on the displays. Usage is:
-  ```./rawToWink rawImage outputImage.wink imageWidth imageHeight nextRefreshTime```
+  ```./rawToWink rawImage outputImage.wink imageWidth imageHeight nextRefreshTime mac_address```
 
 nextRefreshTime is the number of seconds before the screen should check in again.
+
+mac_address is the mac_address of the destination wall-ink device formatted as follows: ```AABBCCDDEE11```
 
 Must supply an image with the precisely correct resolution for the target display!
 
