@@ -96,9 +96,9 @@ Binary Linux executable which takes in a file containing information about a scr
 Binary Linux executable which takes in a raw, binary image and outputs a .wink file for use on the displays. Usage is:
   ```./rawToWink rawImage outputImage.wink imageWidth imageHeight nextRefreshTime mac_address```
 
-nextRefreshTime is the number of seconds before the screen should check in again.
+**nextRefreshTime** is the number of seconds before the screen should check in again.
 
-mac_address is the mac_address of the destination wall-ink device formatted as follows: ```AABBCCDDEE11```
+**mac_address** is the mac_address of the destination wall-ink device formatted as follows: ```AABBCCDDEE11```
 
 Must supply an image with the precisely correct resolution for the target display!
 
