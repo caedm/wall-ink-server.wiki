@@ -89,9 +89,9 @@ We use an if statement to run the random comic code if the resource_id is "2" (a
         }
 ```
 ## Altering getDeviceType in xkcd.php plugin
-The [getDeviceType](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#getdevicetypedevice) function is what controls how often the wall-ink device refreshes.  It can also control how plugins display information to the device.  For instance, a device layout could be included that displays the title of the comic, or the date of the comic on the screen.  
+The [getDeviceType](https://github.com/caedm/wall-ink-server/wiki/Coding-a-new-plugin#getdevicetypedevice) function is what controls how often the wall-ink device refreshes.  It can also control how plugins display information to the device.  For instance, a device layout could be included that displays the title of the comic, or the date of the comic on the screen.  The plugins created to date all use radio boxes to choose layout types.  This is not a requirement.  The code here simply needs to allow choosing a layout.  It is a good idea to include some code to specify a default, or the device manager will appear not to work.  The device manager page will not show a preview until a valid option with all parameters is chosen.
 
-Each device type option in the getDeviceType function in the simpleText plugin has code that looks like this:
+Each device type option in the getDeviceType function in the simpleText plugin has radio box code that looks like this:
 
 ``` 
 $getDeviceType .= "<li>";
