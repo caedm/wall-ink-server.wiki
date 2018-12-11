@@ -209,8 +209,21 @@ class xkcdPlugin implements iPlugin {
     }
 
     public function getDeviceType($device) {
-        //There are no device type options for this plugin, it handles it automagickly
-  $getDeviceType = "";
+        //if necessary, set default
+        $validDeviceTypes = array(30,60,180,1440);
+        if (!in_array($device["device_type"], $validDeviceTypes)) {
+            $device["device_type"] = 60;
+        }
+        $getDeviceType = "";
+        $getDeviceType .= "<script language='javascript'>";
+        $getDeviceType .= "defaults[" . $this->getIndex() . "]=" . $device["device_type"] . ";";
+        $getDeviceType .= "</script>";
+
+
+
+
+
+
         $getDeviceType .= "<fieldset class=\"field getdevicetype";
         if ($device['plugin'] != $this->getIndex()) {
             $getDeviceType .= " hidden";
@@ -223,7 +236,7 @@ class xkcdPlugin implements iPlugin {
                 //first option
                 $getDeviceType .= "<li>";
                     $getDeviceType .= "<label for=\"30\">30 minute refresh cycle</label>";
-                    $getDeviceType .= "<input type=\"radio\" id=\"type_30\" name=\"new_device_type\" value=\"30\"";
+                   $getDeviceType .= "<input type=\"radio\" id=\"type_30_" . $this->getIndex() . "\" name=\"new_device_type\" value=\"30\"";
                     if ($device['device_type'] == 30 && $device['plugin'] == $this->getIndex()) {
                         $getDeviceType .= " checked";
                     }
@@ -232,7 +245,8 @@ class xkcdPlugin implements iPlugin {
 
                 $getDeviceType .= "<li>";
                     $getDeviceType .= "<label for=\"60\">1 hour refresh cycle</label>";
-                    $getDeviceType .= "<input type=\"radio\" id=\"type_60\" name=\"new_device_type\" value=\"60\"";
+
+                   $getDeviceType .= "<input type=\"radio\" id=\"type_60_" . $this->getIndex() . "\" name=\"new_device_type\" value=\"60\"";
                     if ($device['device_type'] == 60 && $device['plugin'] == $this->getIndex()) {
                         $getDeviceType .= " checked";
                     }
@@ -241,7 +255,7 @@ class xkcdPlugin implements iPlugin {
 
                 $getDeviceType .= "<li>";
                     $getDeviceType .= "<label for=\"180\">3 hour refresh cycle</label>";
-                    $getDeviceType .= "<input type=\"radio\" id=\"type_180\" name=\"new_device_type\" value=\"180\"";
+                    $getDeviceType .= "<input type=\"radio\" id=\"type_180_" . $this->getIndex() . "\" name=\"new_device_type\" value=\"180\"";
                     if ($device['device_type'] == 180 && $device['plugin'] == $this->getIndex()) {
                         $getDeviceType .= " checked";
                     }
@@ -250,7 +264,7 @@ class xkcdPlugin implements iPlugin {
 
                  $getDeviceType .= "<li>";
                     $getDeviceType .= "<label for=\"1440\">1 day refresh cycle</label>";
-                    $getDeviceType .= "<input type=\"radio\" id=\"type_1440\" name=\"new_device_type\" value=\"1440\"";
+                    $getDeviceType .= "<input type=\"radio\" id=\"type_1440_" . $this->getIndex() . "\" name=\"new_device_type\" value=\"1440\"";
                     if ($device['device_type'] == 1440 && $device['plugin'] == $this->getIndex()) {
                         $getDeviceType .= " checked";
                     }
