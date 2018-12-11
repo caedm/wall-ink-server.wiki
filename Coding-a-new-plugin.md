@@ -41,7 +41,15 @@ This array of resources is used to fill the drop down menu in the device manager
 This function takes in some information about a wall-ink device, and returns the file directory of the image that will be sent to the screen. The image needs to be made in a very specific format. If you're implementing a scheduling plugin, you'll probably be able to copy/paste an existing plugin's getImage function. If you run into difficulties, please contact one of the project's developers.
 
 #### getDeviceType($device)
-This function takes in some information about a wall-ink device, and returns some HTML that will be displayed on the edit_device page to help an admin choose what type of device it is (the name of this function is a little confusing). If you're implementing a scheduling plugin, you'll probably be able to copy/paste an existing plugin's getDeviceType function. If you run into difficulties, please contact one of the project's developers.
+This function takes in some information about a wall-ink device, and returns some HTML that will be displayed on the edit_device page to help an admin choose what type of device it is (the name of this function is a little confusing). If you're implementing a scheduling plugin, you'll should be able to simply copy/paste an existing plugin's getDeviceType function. Otherwise, you'll need to write your own. A few details on that:
+
+* Specifically, your function should return a string containing an HTML fieldset.
+* There is a js associative array called ```defaults``` containing default values for the device type. You'll want to set a default device type by adding a member to the array with the pluginIndex as the key and the default value as the value.
+* In order for this default value to work when switching plugins, you need to give each input tag an id formatted as follows: "type_" + deviceType + "_" + pluginIndex. For example, if your pluginIndex is 8 and your deviceType is 4, you'll give it the id "type_4_8".
+* This system of setting defaults has not been tested with any input type other than radio buttons, but this could probably be implemented if the feature were to be requested.
+* Sorry this was a little bit messy. The whole plugin functionality was added after most of the project was already written, but we did our best to shoehorn it into things without making it too hard to use.
+
+If you run into difficulties, please contact one of the project's developers.
 
 ## Creating a new plugin case study
 Watch step-by-step as a new plugin is created by altering a couple of existing plugins to create a new plugin to display xkcd comics using the xkcd api.  The article includes a check-list of everything necessary to create a new plugin from start to finish.
