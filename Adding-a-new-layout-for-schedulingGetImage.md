@@ -1,7 +1,8 @@
 This page is not done.
 
-At some point, it may be desirable to add a new layout for schedulingGetImage. This will need to happen mainly in ```cplusplussource/layouts.cpp```. The easiest way to add a layout is to copy a different layout (such as drawImage7), then modify it. An explanation of the functions used in these layouts follows:
+At some point, it may be desirable to add a new layout for schedulingGetImage. This will need to happen mainly in ```cplusplussource/layouts.cpp```. The easiest way to add a layout is to copy a different layout (such as drawImage7), then modify it. Some useful information on this follows:
 
+## Useful functions
 ### ```uint32_t setSleepTime(uint32_t increment)```
 This function sets the sleep time for the device based off of the increment submitted. Increment is a positive integer in seconds. It will try to make all of your Wall-Ink devices refresh at the same time. If you set your increment to 1800 (30 minutes), it will tell them to refresh 2 minutes before the next half-hour mark. For example, ```setSleepTime(1800);```. It returns the time until the device will next check in, in seconds.
 
@@ -34,3 +35,10 @@ Takes in an integer index to the reservation array and returns the human-readabl
 
 ### ```std::string militaryTimeToNormalPersonTime(std::string military)```
 Takes in a string from the ```reservationBlockToTime``` function, and returns a string formatted in a 12-hour format. For example, ```string time = militaryTimeToNormalPersonTime(reservationBlockToTime(5));```
+
+## Important variables
+### ```std::string reservations[32]```
+An array of reservation titles at various times of day. Each string is initialized to ```"Available"```. Each string corresponds with a 30-minute time block (in chronological order). The first block corresponds with 6:00am-6:30am.
+
+### ```GFXcanvas1* canvas```
+This is the canvas that is being drawn on. The pixel buffer is also pointed to by the ```uint8_t* image``` variable.
