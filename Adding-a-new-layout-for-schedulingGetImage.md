@@ -7,16 +7,16 @@ At some point, it may be desirable to add a new layout for schedulingGetImage. T
 This function sets the sleep time for the device based off of the increment submitted. Increment is a positive integer in seconds. It will try to make all of your Wall-Ink devices refresh at the same time. If you set your increment to 1800 (30 minutes), it will tell them to refresh 2 minutes before the next half-hour mark. For example, ```setSleepTime(1800);```. It returns the time until the device will next check in, in seconds.
 
 ### ```void canvas->setFont(const GFXfont *f)```
-Use this to set the font used by ```drawFancyString```. For example, ```canvas->setFont(&FreeSansBold18pt7b);```
+This function is taken from the Adafruit GFX library. Use this to set the font used by ```drawFancyString```. For example, ```canvas->setFont(&FreeSansBold18pt7b);```
 
 ### ```void canvas->setTextColor(uint16_t c)```
-Sets the text color. Should work with 1 or 0. For example, ```canvas->setTextColor(1);```
+This function is taken from the Adafruit GFX library. Sets the text color. Should work with 1 or 0. For example, ```canvas->setTextColor(1);```
 
 ### ```void canvas->setTextWrap(bool w)```
-Sets whether text drawn by ```drawFancyString``` will wrap around the edge of the screen. For example, ```canvas->setTextWrap(false);``
+This function is taken from the Adafruit GFX library. Sets whether text drawn by ```drawFancyString``` will wrap around the edge of the screen. For example, ```canvas->setTextWrap(false);``
 
 ### ```void drawFancyString(std::string str, int16_t x, int16_t y);```
-Draws a string with the settings set by the above functions. For example, ```drawFancyString(currentTitle, 8, 140);```
+Draws a string with the settings set by the above functions. The coordinate it takes in corresponds with the upper-left corner of the text. For example, ```drawFancyString(currentTitle, 8, 140);```
 
 ### ```std::vector<reservation> parseReservations(std::string* reservations)```
 Takes in the ```reservations``` array and returns a vector with the information organized into a more usable format. For example, ```std::vector<reservation> reservs = parseReservations(reservations);```
@@ -31,10 +31,10 @@ Returns the width the text would be, were it to be drawn. For example, ```getTex
 Draws a QR code onto the screen at (x,y). The QR code is generated with ```str``` and ```scale```, where ```scale``` is a multiplier for pixel width & height. It returns the size of the QR code image. For example, ```putQrCode(333,10,websiteUrl,2);```
 
 ### ```std::string reservationBlockToTime(int block)```
-Takes in an integer index to the reservation array and returns the human-readable 24hr time that the index corresponds with. For example, ```string time = reservationBlockToTime(5);```
+Takes in an integer index to the reservation array and returns the human-readable 24hr time that the index corresponds with. For example, ```std::string time = reservationBlockToTime(5);```
 
 ### ```std::string militaryTimeToNormalPersonTime(std::string military)```
-Takes in a string from the ```reservationBlockToTime``` function, and returns a string formatted in a 12-hour format. For example, ```string time = militaryTimeToNormalPersonTime(reservationBlockToTime(5));```
+Takes in a string from the ```reservationBlockToTime``` function, and returns a string formatted in a 12-hour format. For example, ```std::string time = militaryTimeToNormalPersonTime(reservationBlockToTime(5));```
 
 ## Important variables
 ### ```std::string reservations[32]```
