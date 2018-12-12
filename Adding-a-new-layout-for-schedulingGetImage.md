@@ -7,7 +7,7 @@ At some point, it may be desirable to add a new layout for schedulingGetImage. T
 This function sets the sleep time for the device based off of the increment submitted. Increment is a positive integer in seconds. It will try to make all of your Wall-Ink devices refresh at the same time. If you set your increment to 1800 (30 minutes), it will tell them to refresh 2 minutes before the next half-hour mark. For example, ```setSleepTime(1800);```. It returns the time until the device will next check in, in seconds.
 
 ### ```void canvas->setFont(const GFXfont *f)```
-This function is taken from the Adafruit GFX library. Use this to set the font used by ```drawFancyString```. For example, ```canvas->setFont(&FreeSansBold18pt7b);```
+This function is taken from the Adafruit GFX library. Use this to set the font used by ```drawFancyString```. For example, ```canvas->setFont(&FreeSansBold18pt7b);```. A list of usable fonts can be found in ```cplusplussource/fonts.h```.
 
 ### ```void canvas->setTextColor(uint16_t c)```
 This function is taken from the Adafruit GFX library. Sets the text color. Should work with 1 or 0. For example, ```canvas->setTextColor(1);```
