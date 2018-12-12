@@ -2,32 +2,35 @@ This page is not done.
 
 At some point, it may be desirable to add a new layout for schedulingGetImage. This will need to happen mainly in ```cplusplussource/layouts.cpp```. The easiest way to add a layout is to copy a different layout (such as drawImage7), then modify it. An explanation of the functions used in these layouts follows:
 
-### ```setSleepTime(uint32_t increment)```
-This function sets the sleep time for the device based off of the increment submitted. Increment is a positive integer in seconds. It will try to make all of your Wall-Ink devices refresh at the same time. If you set your increment to 1800 (30 minutes), it will tell them to refresh 2 minutes before the next half-hour mark. For example, ```setSleepTime(1800);```
+### ```uint32_t setSleepTime(uint32_t increment)```
+This function sets the sleep time for the device based off of the increment submitted. Increment is a positive integer in seconds. It will try to make all of your Wall-Ink devices refresh at the same time. If you set your increment to 1800 (30 minutes), it will tell them to refresh 2 minutes before the next half-hour mark. For example, ```setSleepTime(1800);```. It returns the time until the device will next check in, in seconds.
 
-### ```canvas->setFont(const GFXfont *f)```
+### ```void canvas->setFont(const GFXfont *f)```
 Use this to set the font used by ```drawFancyString```. For example, ```canvas->setFont(&FreeSansBold18pt7b);```
 
-### ```canvas->setTextColor(uint16_t c)```
+### ```void canvas->setTextColor(uint16_t c)```
 Sets the text color. Should work with 1 or 0. For example, ```canvas->setTextColor(1);```
 
-### ```canvas->setTextWrap(bool w)```
+### ```void canvas->setTextWrap(bool w)```
 Sets whether text drawn by ```drawFancyString``` will wrap around the edge of the screen. For example, ```canvas->setTextWrap(false);``
 
-### ```drawFancyString(std::string str, int16_t x, int16_t y);```
+### ```void drawFancyString(std::string str, int16_t x, int16_t y);```
 Draws a string with the settings set by the above functions. For example, ```drawFancyString(currentTitle, 8, 140);```
 
-### ```parseReservations(std::string* reservations)```
-Takes in the ```reservations``` array and parses it into a more useable format. For example, ```std::vector<reservation> reservs = parseReservations(reservations);```
+### ```std::vector<reservation> parseReservations(std::string* reservations)```
+Takes in the ```reservations``` array and returns a vector with the information organized into a more usable format. For example, ```std::vector<reservation> reservs = parseReservations(reservations);```
 
-### ```drawRect(int x, int y, int width, int height, unsigned char color)```
+### ```void drawRect(int x, int y, int width, int height, unsigned char color)```
 Draws a rectangle of the specified size & color at the specified spot. For example, ```drawRect(xOffset, yOffset, 48, 23, 1);
 
 ### ```uint16_t getTextWidth(std::string str)```
 Returns the width the text would be, were it to be drawn. For example, ```getTextWidth("foo");```
 
-### ```int putQrCode```
+### ```uint16_t putQrCode(uint16_t x, uint16_t y, std::string str, uint16_t scale)```
+Draws a QR code onto the screen at (x,y). The QR code is generated with ```str``` and ```scale```, where ```scale``` is a multiplier for pixel width & height. It returns the size of the QR code image. For example, ```putQrCode(333,10,websiteUrl,2);```
 
-### ```reservationBlockToTime```
+### ```std::string reservationBlockToTime(int block)```
+Takes in an integer index to the reservation array and returns the human-readable 24hr time that the index corresponds with. For example, ```string time = reservationBlockToTime(5);```
 
-### ```militaryTimeToNormalPersonTime```
+### ```std::string militaryTimeToNormalPersonTime(std::string military)```
+Takes in a string from the ```reservationBlockToTime``` function, and returns a string formatted in a 12-hour format. For example, ```string time = militaryTimeToNormalPersonTime(reservationBlockToTime(5));```
