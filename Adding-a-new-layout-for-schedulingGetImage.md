@@ -45,6 +45,8 @@ This is the canvas that is being drawn on. The pixel buffer is also pointed to b
 ### Edit ```layouts.h```
 Edit the ```layouts.h``` header to contain a declaration for your function.
 ### Edit ```image.cpp```
-There's a big long if statement in image.cpp's main function that defines the screen resolution based off of the device type. Make sure to define a screen resolution for the device type corresponding with your layout.
+There's a big, long if statement in image.cpp's main function that defines the screen resolution based off of the device type. Make sure to define a screen resolution for the device type corresponding with your layout.
+
+There's another big, long if statement that looks at the device type and calls a corresponding drawImage function. Make sure that your function can get called here.
 ### Edit ```web/plugin_dependencies/general_scheduling/schedulingGetDeviceType.php```
 Edit ```web/plugin_dependencies/general_scheduling/schedulingGetDeviceType.php``` so that the device type corresponding with your layout is an option.
