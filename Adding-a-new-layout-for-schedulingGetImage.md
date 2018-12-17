@@ -1,5 +1,3 @@
-This page is not done.
-
 At some point, it may be desirable to add a new layout for schedulingGetImage. This will need to happen mainly in ```cplusplussource/layouts.cpp```. The easiest way to add a layout is to copy a different layout (such as drawImage7), then modify it. Some useful information on this follows:
 
 ## Useful functions
@@ -42,3 +40,11 @@ An array of reservation titles at various times of day. Each string is initializ
 
 ### ```GFXcanvas1* canvas```
 This is the canvas that is being drawn on. The pixel buffer is also pointed to by the ```uint8_t* image``` variable.
+
+## After editing ```layouts.cpp```
+### Edit ```layouts.h```
+Edit the ```layouts.h``` header to contain a declaration for your function.
+### Edit ```image.cpp```
+There's a big long if statement in image.cpp's main function that defines the screen resolution based off of the device type. Make sure to define a screen resolution for the device type corresponding with your layout.
+### Edit ```web/plugin_dependencies/general_scheduling/schedulingGetDeviceType.php```
+Edit ```web/plugin_dependencies/general_scheduling/schedulingGetDeviceType.php``` so that the device type corresponding with your layout is an option.
