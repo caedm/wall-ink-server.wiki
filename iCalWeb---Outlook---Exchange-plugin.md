@@ -8,4 +8,8 @@ The short answer is **yes!**  The iCalWeb plugin can display any iCal file that 
 
 1. Edit the information in ```wall-ink-server/web/config/icalweb_calendars.php.example``` and save the file as ```wall-ink-server/web/config/icalweb_calendars.php```.  See notes below on how to use the icalweb_calendars.php file.
 
+## icalweb_calendars.php config file
+The settings file for the iCalWeb plugin is located at ```wall-ink-server/web/config/icalweb_calendars.php```.  It allows for multiple
+
+
 
