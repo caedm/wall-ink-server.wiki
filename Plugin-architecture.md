@@ -37,6 +37,7 @@ The Google Calendar plugin allows a google calendar to schedule a resource and h
 
 ### iCalWeb plugin
 <img src= "https://i.imgur.com/hGvl49P.png"  width="283">
+
 The iCalWeb plugin was created initially to interface with outlook, but it can be used with any other calendaring system that publishes a compatible iCal calendar to the web.  It has been tested with Outlook / Exhcange, Google Calendar, and various other public iCal formatted calendars.
 
 ### Static Images plugin
