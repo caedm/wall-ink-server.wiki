@@ -3,6 +3,9 @@ The iCalWeb plugin was created to display the schedule of a room from an iCal fi
 ## Does it support Exchange / Outlook?
 The short answer is **yes!**  The iCalWeb plugin can display any iCal file that the icalparser can parse, including web-published Outlook calendars.  The iCalWeb plugin does not use the EWS API to talk to an Exchange server.  It simply reads and processes ics files from a URL.  This means it can do Outlook, and a whole lot more.
 
+### Outlook "private" events
+If an Outlook event is marked as "private" in outlook, the iCalWeb plugin replaces the name of the event with the word "Reserved".  This may be useful if the nature of a particular event should not be known to passers-by.
+
 ## Installation
 1. Activate the iCalWeb plugin by setting ```icalWebPluginActive="true"``` in the [settings.cfg](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg) file.  Set the other settings for the plugin as appropriate for your situation.
 
@@ -59,3 +62,5 @@ Notice that the array indexes [3] match the **'id'** of 3.  Be sure that the num
 
 *** 'DisplayURL' *** is text displayed below the QR code to help users know where to schedule the room or resource associated with the calendar displayed.  It might be a URL to a website, it could be a phone number, a building address or room number, or other instructions.  
 
+## Security implications of using a web published iCal file
+Retrieving a published iCal file from the web does not require a username and password, but does require a URL.  That URL does not need to be widely known, and may be kept secret. The URL issued by Outlook or Google Calendar is typically very long and contains a seemingly random string of characters.  When a https URL is visited by a web client, the packet sent to the web server contains only the name of the server in plain text, but the full URL, including the id of your calendar, is encrypted.  The full URL *will* however, appear in any browsing history or logs kept on the client, and the server.  
