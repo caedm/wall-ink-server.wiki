@@ -12,7 +12,7 @@ In short, the iCalWeb plugin can display any iCal file that the [icalparser](htt
 The short answer is **yes!**  The iCalWeb plugin can display any iCal file that the icalparser can parse, including web-published Outlook calendars.  The iCalWeb plugin does not use the EWS API to talk to an Exchange server.  It simply reads and processes ics files from a URL.  This means it can do Outlook, and a whole lot more.
 
 ### Outlook "private" events
-If an Outlook event is marked as "private" in outlook, the iCalWeb plugin replaces the name of the event with the word "Reserved".  This may be useful if the nature of a particular event should not be known to passers-by.
+If an Outlook event is marked as "private" in outlook, the iCalWeb plugin replaces the name of the event with the word "Reserved".  This may be useful if the name of a particular event should not be known to passers-by.
 
 ## icalweb_calendars.php config file
 The settings file for the iCalWeb plugin is located at ```wall-ink-server/web/config/icalweb_calendars.php```.  It allows for a list of calendars to be configured to work with the plugin.  It should appear something like this:
