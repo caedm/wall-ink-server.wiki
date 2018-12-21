@@ -60,7 +60,7 @@ Notice that the array indexes [3] match the **'id'** of 3.  Be sure that the num
 
 ***'URL'*** is the URL to the ical file.  
 
-*** 'DisplayURL' *** is text displayed below the QR code to help users know where to schedule the room or resource associated with the calendar displayed.  It might be a URL to a website, it could be a phone number, a building address or room number, or other instructions.  
+***'DisplayURL'*** is text displayed below the QR code to help users know where to schedule the room or resource associated with the calendar displayed.  It might be a URL to a website, it could be a phone number, a building address or room number, or other instructions.  
 
 ## Security implications of using a web published iCal file
 Retrieving a published iCal file from the web does not require a username and password, but does require a URL.  That URL does not need to be widely known, and may be kept secret. The URL issued by Outlook or Google Calendar is typically very long and contains a seemingly random string of characters.  When a https URL is visited by a web client, the packet sent to the web server contains only the name of the server in plain text, but the full URL, including the id of your calendar, is encrypted.  The full URL *will* however, appear in any browsing history or logs kept on the client, and the server.  When publishing a calendar to the web, most services such as Outlook allow to only share a "Limited" amount of information such as the name of the events and when they will occur.  This will make it so information such as event "notes" are not contained in the iCal file. 
