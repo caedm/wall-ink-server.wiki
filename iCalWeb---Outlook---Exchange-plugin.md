@@ -36,5 +36,26 @@ $icalweb_calendars[2]['DisplayURL'] = 'https://byucougars.com';
 return $icalweb_calendars;
 ?>
 ```
-Each section of this file represents a calendar.  
+
+### Adding a new calendar
+Each section of the config file represents a calendar that can be chosen in the device manager.  To add a new calendar to the config file, add a new section formatted as seen below, between the last existing calendar and the "return" line.  The new section would look like:
+
+
+```
+$icalweb_calendars[3] = array();
+$icalweb_calendars[3]['id'] = 3;
+$icalweb_calendars[3]['resource'] = 'Device Manager Display name';
+$icalweb_calendars[3]['title'] = 'Calendar name to appear on device';
+$icalweb_calendars[3]['URL'] = 'https://mycompany.com/calendar.ics';
+$icalweb_calendars[3]['DisplayURL'] = 'https://mycompany.com/how_to_schedule_this_room.html';
+```
+Notice that the array indexes [3] match the **'id'** of 3.  Be sure that the number used here is not the same as any other index used in the config file.
+
+***'resource'*** is the name of the resource as it will appear in the drop-down menu in the device manager.
+
+***'title'*** is an optional parameter for naming the calendar as it will appear on the wall-ink device.  If the title is left blank, the iCalWeb plugin will use the X-WR-CALNAME parameter in the iCal file to name the calendar.  Outlook / Exchange and Google iCal files both use this parameter.  You can use the 'title' parameter to override the calendar name as received from the X-WR-CALNAME parameter if desired.  If 'title' is not set and X-WR-CALNAME is also not set, the calendar will be named using whatever the 'resource' parameter is set to.
+
+***'URL'*** is the URL to the ical file.  
+
+*** 'DisplayURL' *** is text displayed below the QR code to help users know where to schedule the room or resource associated with the calendar displayed.  It might be a URL to a website, it could be a phone number, a building address or room number, or other instructions.  
 
