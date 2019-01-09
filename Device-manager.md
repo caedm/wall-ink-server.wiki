@@ -1,5 +1,8 @@
-## Device manager page
 The device manager website is relatively simple.  It has only a few pages.  The "view devices" page displays a list of all of the devices that have been added to this server's [device database](https://github.com/caedm/wall-ink-server/wiki/Database).  The lists can be sorted alphabetically by clicking on the column name.  Each device can be edited by clicking on its row.  Devices can be added and removed.  You can also access the optional [Battery History](https://github.com/caedm/wall-ink-server/wiki/voltage-monitoring) site from this page.
+
+## Device manager page
+The device manager shows all of the devices that are in the device database.  It shows the device's MAC address, which plugin it is using, the battery level, when it last checked in, and other useful information.  Devices may be sorted by clicking on the column header.  Devices highlighted in blue are not in production.  Devices in a black font are "in production".  Production devices will show up as orange if they are not checking in on time, or if their batteries are below a threshold.  Production devices may also be monitored by the various Nagios scripts included with the project.
+
 
 <img src="https://i.imgur.com/QGNbDXT.png" height="500">
 
