@@ -117,6 +117,8 @@ Append the text below at the bottom of the settings.cfg.  The comments starting 
 xkcdPluginActive="true"
 #
 ```
+## settings_check.sh
+The web/config/settings_check.sh file is used to ensure that all required settings for a plugin are in the settings.cfg file when ```make``` is run.  The plugin will function without editing this check script, but it can alleviate hassles when a new plugin is used with an old config file that doesn't contain the required parameters.
 
 ## Run make and test the plugin
 Go to the root of your wall-ink-server directory and run "make".  If everything is in the right place, the plugin should work now.  If it doesn't work, check the instructions above and perhaps see troubleshooting to figure out what went wrong.
