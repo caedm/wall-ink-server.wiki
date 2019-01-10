@@ -60,7 +60,7 @@ If a new plugin is to use the existing scheduler plugin code, two existing funct
 #### schedulingGetDeviceType($device, $pluginIndex)
 This function is used in the device manager website's edit_device page to generate the part of the form that allows a user to select which layout a particular device will use. It returns a string containing the necessary HTML code.
 
-#### schedulingGetImage($config, $device, $schedule, $displayUrl, $qrCodeBaseUrlBeginning, $qrCodeBaseUrlEnd)
+#### schedulingGetImage($config, $device, $schedule, $displayUrl, $qrCodeString)
 This function takes input about a particular wall-ink device and the schedule it is to display and uses compile C++ code to draw a compatible wall-ink device image.  For the most part, the use of this function can be a "copy" "paste" of other like plugins, as long as a valid getSchedule function has been created for your scheduling software.  See the exampleSchedulerPlugin, the Booked plugin and the Google plugin for example code.
 
 #### getSchedule($config, $resourceId)
