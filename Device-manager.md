@@ -16,8 +16,8 @@ Note that the 7" static image allows an administrator to upload any static .pbm 
 ## Adding a new device to the database
 #### Use the device manager to "Add New Device"
 Obtain the MAC address of the device in one of several ways:
-* Place the device in Admin mode.  The MAC address of the device will be in the name of the access point created by the device as viewed on your phone or other mobile device.
-*  Boot the wall-ink device  and have it check in to the desired server.  The server will use the simple text plugin to display the MAC address on the screen.
+* Place the device in Admin mode.  The MAC address of the device will be in the name of the access point created by the device as viewed on your phone or other mobile device.  --or--
+*  Boot the wall-ink device  and have it check in to the desired server.  The server will use the simple text plugin to display the MAC address on the screen.  --or--
 *  Place the device in Admin mode.  Connect to the access point, and access the Admin webpage.  Use the "Copy MAC address" button to put the MAC address into the clipboard.  (Thank you [koos](https://github.com/koos) for this feature!)  
 
 Once the MAC address has been obtained as instructed above, use the "Add New Device" link in the Device Manager.  Edit the MAC address in this new record to match the new device that is being registered.
