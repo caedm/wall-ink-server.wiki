@@ -19,7 +19,7 @@ Note that the 7" static image allows an administrator to upload any static .pbm 
 *  Boot the wall-ink device  and have it check in to the desired server.  The server will use the simple text plugin to display the MAC address on the screen.
 *  Place the device in Admin mode.  Connect to the access point, and access the Admin webpage.  Use the "Copy MAC address" button to put the MAC address into the clipboard.  (Thank you [koos](https://github.com/koos) for this feature!)  Paste the MAC address into the device manager.
 
-#### Why it is not automatic ####
+#### Why it MAC registration not automatic? ####
 The option to add devices automatically to the device manager database was considered, but rejected for security concerns.  If any internet address were allowed to contact the wall-ink-server and register a mac address for a new device, then an unauthorized system could fill the device manager database with garbage entries.  Since typical installations will have less than a few hundred devices, and most will have much less than that, it was decided that having a way to automatically register devices was not important.  The risk of unauthorized database entries seemed to outweigh typing in a few mac addresses.
 
 ## Important Files
