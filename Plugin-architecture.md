@@ -117,4 +117,4 @@ Wall-ink-server plugins need [code](https://github.com/caedm/wall-ink-server/wik
 
 A wall-ink device simply displays whatever image it receives from the wall-ink-server.  It does however need to be sized correctly, and be in the format that the wall-ink device firmware can understand.  
 
-A plugin will need to be written in PHP to interface with the device manager, and will need code to generate an image to send to a wall-ink device.  
+A plugin will need to be written in PHP to interface with the device manager, and will need code to generate an image to send to a wall-ink device.  See the article on [Plugin architecture](https://github.com/caedm/wall-ink-server/wiki/Plugin-architecture) and the [xkcd plugin case study](https://github.com/caedm/wall-ink-server/wiki/xkcd-plugin-case-study) for more information on how to write a plugin.
