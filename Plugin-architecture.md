@@ -38,7 +38,7 @@ The Google Calendar plugin allows a google calendar to schedule a resource and h
 ### iCalWeb plugin
 <img src= "https://i.imgur.com/hGvl49P.png"  width="283">
 
-The [iCalWeb plugin](https://github.com/caedm/wall-ink-server/wiki/iCalWeb---Outlook---Exchange-plugin) was created initially to interface with outlook, but it can be used with any other calendaring system that publishes a compatible iCal calendar to the web.  It has been tested with Outlook / Exhcange, Google Calendar, and various other public iCal formatted calendars.  [Installation](https://github.com/caedm/wall-ink-server/wiki/iCalWeb---Outlook---Exchange-plugin#installation), [configuration](https://github.com/caedm/wall-ink-server/wiki/iCalWeb---Outlook---Exchange-plugin#icalweb_calendarsphp-config-file), and other details are in a [separate wiki article](https://github.com/caedm/wall-ink-server/wiki/iCalWeb---Outlook---Exchange-plugin).
+The [iCalWeb plugin](https://github.com/caedm/wall-ink-server/wiki/iCalWeb---Outlook---Exchange-plugin) was created initially to interface with outlook, but it can be used with any other calendaring system that publishes a compatible iCal calendar to the web.  It has been tested with Outlook / Exchange, Google Calendar, and various other public iCal formatted calendars.  [Installation](https://github.com/caedm/wall-ink-server/wiki/iCalWeb---Outlook---Exchange-plugin#installation), [configuration](https://github.com/caedm/wall-ink-server/wiki/iCalWeb---Outlook---Exchange-plugin#icalweb_calendarsphp-config-file), and other details are in a [separate wiki article](https://github.com/caedm/wall-ink-server/wiki/iCalWeb---Outlook---Exchange-plugin).
 
 ### Static Images plugin
 
