@@ -27,7 +27,7 @@ The [Device Manager](https://github.com/caedm/wall-ink-server/wiki/device-manage
 
 
 # Image generation and hosting
-The image generation code is located at ```wall-ink-server/```. GCC 8.1.0 was used to build it. See the discussion on [Wall ink image formats and image handling](https://github.com/caedm/wall-ink-server/wiki/Wall-ink-image-formats-and-image-handling) for more information.  A list of [important files in image generation](https://github.com/caedm/wall-ink-server/wiki/Wall-ink-image-formats-and-image-handling#important-files) and their purpose is also available in the Wiki.
+The image generation code is located at ```wall-ink-server/```. GCC 8.1.0 was used to build it, though other versions should work. See the discussion on [Wall ink image formats and image handling](https://github.com/caedm/wall-ink-server/wiki/Wall-ink-image-formats-and-image-handling) for more information.  A list of [important files in image generation](https://github.com/caedm/wall-ink-server/wiki/Wall-ink-image-formats-and-image-handling#important-files) and their purpose is also available in the Wiki.
 
 <img src= "https://i.imgur.com/NNI1ogo.png"  width="283">
 
