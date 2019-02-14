@@ -14,6 +14,9 @@ Note that the 7" static image allows an administrator to upload any static .pbm 
 <img src="https://i.imgur.com/UAu9Z1H.png" height="500">
 
 ## Adding a new device to the database
+Adding new devices to the database can be done either manually through the device manager, or by temporarily enabling autoRegister.
+
+#### Auto Registration
 The easiest way to add a new device, especially large number of devices, is to turn on the "autoRegister" feature in the [settings.cfg](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg) file.  This option should be left "false" unless being actively used due to [security concerns](https://github.com/caedm/wall-ink-server/wiki/Security-considerations).
 
 #### Use the device manager to manually "Add New Device"
