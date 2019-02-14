@@ -20,7 +20,7 @@ Properly configured htaccess files are the only thing stopping others from acces
 ## Input sanitation
 Files on the server that take input and are publicly available (such as get_image.php) have their inputs sanitized. This should protect against SQL injection attacks. Buffer overflows shouldn't be possible against PHP programs, but if they were, this sanitation should protect against those too.
 
-##autoRegister should be false, unless being actively used
+## autoRegister should be false, unless being actively used
 It is not recommended to leave autoRegister enabled in the settings.cfg for any length of time outside of registering new devices.  Enabling autoRegister allows ANY remote system to insert new MAC addresses into the device database.  Leaving such an option enabled could lead to unauthorized entries in the device database, and possibly filling the disks on the SQL server.  autoRegister was included for convenience, when mass-importing new devices.
 
 ## Device security
