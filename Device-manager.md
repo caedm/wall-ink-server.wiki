@@ -20,12 +20,12 @@ Adding new devices to the database can be done either manually through the devic
 The easiest way to add a new device, especially large number of devices, is to turn on the "autoRegister" feature in the [settings.cfg](https://github.com/caedm/wall-ink-server/wiki/Settings.cfg) file.  This option should be left "false" unless being actively used due to [security concerns](https://github.com/caedm/wall-ink-server/wiki/Security-considerations).
 
 #### Use the device manager to manually "Add New Device"
-Obtain the MAC address of the device in one of several ways:
-* Place the device in Admin mode.  The MAC address of the device will be in the name of the access point created by the device as viewed on your phone or other mobile device.  --or--
-*  Boot the wall-ink device  and have it check in to the desired server.  The server will use the simple text plugin to display the MAC address on the screen.  --or--
-*  Place the device in Admin mode.  Connect to the access point, and access the Admin webpage.  Use the "Copy MAC address" button to put the MAC address into the clipboard.  (Thank you [koos](https://github.com/koos) for this feature!)  
+Obtain the MAC address of the device as described below, then use the "Add New Device" link in the Device Manager.  Edit the MAC address in this new record to match the new device that is being registered.
 
-Once the MAC address has been obtained as instructed above, use the "Add New Device" link in the Device Manager.  Edit the MAC address in this new record to match the new device that is being registered.
+Obtain the MAC address of the new device in one of several ways:
+* Place the device in Admin mode.  The MAC address of the device will be in the name of the WiFi access point created by the device as viewed a phone or other WiFi client.  --or--
+*  Boot the wall-ink device  and have it check in to the desired server.  The server will use the simple text plugin to display the MAC address on the screen.  --or--
+*  Place the device in Admin mode.  Connect to the access point, and access the Admin webpage.  Use the "Copy MAC address" button to put the MAC address into the clipboard.  (Thank you [koos](https://github.com/koos) for this feature!)
 
 ## Important Files
 The files for the configuration website can be found at ```wall-ink-server/web/device_manager```
